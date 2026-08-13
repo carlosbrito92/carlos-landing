@@ -75,6 +75,15 @@
         <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: #5C6670; margin-top: auto;">{{ t.case2Note }}</p>
       </article>
 
+      <article style="border: 1px solid #E4E2DC; background: #ffffff; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
+        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #0E5A4A; margin: 0; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <span>{{ t.case3Tag }}</span><span style="color: #5C6670;">2026—</span>
+        </p>
+        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.25rem; margin: 0; color: #1A1D21;">{{ t.case3Title }}</h3>
+        <p style="font-size: 0.98rem; line-height: 1.65; color: #1A1D21; margin: 0;">{{ t.case3Body }}</p>
+        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: #5C6670; margin-top: auto;">{{ t.case3Note }}</p>
+      </article>
+
     </div>
   </section>
 
@@ -131,6 +140,11 @@
           <a href="https://household-dashboard-eight.vercel.app" target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;">{{ t.financeLiveLink }}</a>
           <a href="https://github.com/carlosbrito92/household-dashboard" target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;">{{ t.financeCodeLink }}</a>
         </div>
+      </div>
+      <div style="border: 1px solid #E4E2DC; padding: 20px;">
+        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6670; margin: 0 0 10px;">{{ t.studyTag }}</p>
+        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 8px; color: #1A1D21;">Projeto Célula</h3>
+        <p style="font-size: 0.9rem; line-height: 1.55; color: #1A1D21; margin: 0;">{{ t.celulaBody }}</p>
       </div>
     </div>
   </section>
@@ -216,6 +230,9 @@ class Component extends DCLogic {
       case2Tag: 'CASE 02 · INTERNAL TOOL · DEPLOYED', case2Title: 'Internal OSINT Investigation Tool',
       case2Body: 'While working in compliance investigation for an American SaaS company, I hit an operational restriction that turned dossier assembly into a manual bottleneck — with measurable impact on production volume. Instead of opening a ticket, I built the tool: an internal application that automated dossier structuring, with fallback logic and parsers built specifically for Brazilian public registries. Next.js + Supabase + LLM-assisted extraction.',
       case2Note: 'Proprietary — no public link. Happy to walk through the architecture in an interview.',
+      case3Tag: 'CASE 03 · IN PRODUCTION · ACTIVE CLIENT', case3Title: 'Investment Signal Radar',
+      case3Body: "A real-time monitoring system built for an independent swing trader operating on Brazil's B3 stock exchange. Tracks live positions against target and stop-loss levels using real market data, and pushes instant alerts the moment a threshold is hit — replacing manual, market-hours babysitting with automated, reliable notifications. Web Push + Service Workers, external cron for reliability, Supabase for persistence.",
+      case3Note: 'Position monitoring is live and in daily use. A planned second module (weekly market dashboard) is scoped and pending client input to move forward.',
       howLabel: 'How I Work', howTitle: 'The same pattern, three different companies',
       howSub: 'Find the bottleneck, fix it without being asked, measure the result.',
       stat1Num: '+15% efficiency', stat1Body: 'At a fraud prevention firm, redesigned documental analysis workflows and trained the team on them.',
@@ -231,6 +248,7 @@ class Component extends DCLogic {
       financeBody: "Couples' finance dashboard with AI-assisted categorization. Firebase + Vercel.",
       financeLiveLink: 'Live app →',
       financeCodeLink: 'View on GitHub →',
+      celulaBody: 'Multiplayer app for church small-group activities — real-time synced games built with React, Capacitor, and Playroom Kit.',
       expLabel: 'Experience', expTitle: 'Timeline',
       teemRole: 'Data Enrichment Specialist · Remote (US)',
       saasRole: 'Data Analyst / Case Investigator · Remote (US)',
@@ -253,6 +271,9 @@ class Component extends DCLogic {
       case2Tag: 'CASO 02 · FERRAMENTA INTERNA · IMPLANTADA', case2Title: 'Ferramenta Interna de Investigação OSINT',
       case2Body: 'Enquanto trabalhava em investigação de compliance para uma empresa de SaaS americana, esbarrei em uma restrição operacional que transformou a montagem de dossiês em um gargalo manual — com impacto mensurável no volume de produção. Em vez de abrir um chamado, construí a ferramenta: uma aplicação interna que automatizou a estruturação de dossiês, com lógica de fallback e parsers feitos especificamente para registros públicos brasileiros. Next.js + Supabase + extração assistida por LLM.',
       case2Note: 'Proprietário — sem link público. Posso apresentar a arquitetura em uma entrevista.',
+      case3Tag: 'CASO 03 · EM PRODUÇÃO · CLIENTE ATIVO', case3Title: 'Radar de Sinais de Investimento',
+      case3Body: 'Um sistema de monitoramento em tempo real construído para um trader independente que opera swing trade na B3. Acompanha posições ativas contra níveis de meta e stop-loss usando dados reais de mercado, e envia alertas instantâneos no momento em que um limite é atingido — substituindo o acompanhamento manual durante o horário de pregão por notificações automatizadas e confiáveis. Web Push + Service Workers, cron externo para confiabilidade, Supabase para persistência.',
+      case3Note: 'O monitoramento de posições está no ar e em uso diário. Um segundo módulo planejado (painel semanal de mercado) já está especificado e aguarda input do cliente para avançar.',
       howLabel: 'Como Eu Trabalho', howTitle: 'O mesmo padrão, três empresas diferentes',
       howSub: 'Encontrar o gargalo, resolver sem que peçam, medir o resultado.',
       stat1Num: '+15% de eficiência', stat1Body: 'Em uma empresa de prevenção a fraudes, redesenhei fluxos de análise documental e treinei a equipe.',
@@ -268,6 +289,7 @@ class Component extends DCLogic {
       financeBody: 'Dashboard financeiro para casais com categorização assistida por IA. Firebase + Vercel.',
       financeLiveLink: 'Acessar app →',
       financeCodeLink: 'Ver no GitHub →',
+      celulaBody: 'App multiplayer para atividades de células de igreja — jogos sincronizados em tempo real, construídos com React, Capacitor e Playroom Kit.',
       expLabel: 'Experiência', expTitle: 'Linha do tempo',
       teemRole: 'Especialista em Enriquecimento de Dados · Remoto (EUA)',
       saasRole: 'Analista de Dados / Investigador de Casos · Remoto (EUA)',
