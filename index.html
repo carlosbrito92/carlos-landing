@@ -1,222 +1,603 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Carlos Alberto Brito — Fraud Prevention & Compliance / Web Developer</title>
+<meta name="description" content="Carlos Alberto Brito — Profissional de Prevenção a Fraudes e Compliance que constrói suas próprias ferramentas. Belo Horizonte, Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    /* Light — elevation via shadow */
+    --bg: #FAFAF7;
+    --bg-raised: #FFFFFF;
+    --ink: #16181B;
+    --ink-soft: #565C63;
+    --line: #D9D6CE;
+    --line-strong: #16181B;
+    --accent: #0E5A4A;
+    --accent-soft: #0E5A4A;
+    --shadow: 0 1px 2px rgba(20,20,18,0.04);
+    --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --serif: 'IBM Plex Serif', Georgia, serif;
+  }
+  html[data-theme="dark"] {
+    /* Dark — reconstruction, not inversion. Elevation via light, not shadow. */
+    --bg: #0B0C0D;
+    --bg-raised: #131517;
+    --ink: #E7E5DF;
+    --ink-soft: #8A8F95;
+    --line: #26292D;
+    --line-strong: #3A3E43;
+    --accent: #4FC3A1;
+    --accent-soft: #4FC3A1;
+    --shadow: none;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  [data-fade] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s cubic-bezier(0.2,0.8,0.2,1), transform 0.5s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  [data-fade].is-visible { opacity: 1; transform: none; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  /* ---------- ASCII ornaments ---------- */
+  .ascii-rule {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--line-strong);
+    opacity: 0.35;
+    white-space: nowrap;
+    overflow: hidden;
+    user-select: none;
+    line-height: 1;
+    margin: 0;
+  }
+  .section-index {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+
+  /* ---------- Scroll progress ---------- */
+  #scrollmeter {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    z-index: 50;
+    background: transparent;
+  }
+  #scrollmeter i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.1s linear;
+  }
+  #posmark {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 40;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    display: none;
+  }
+  @media (min-width: 720px) {
+    #posmark { display: block; }
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .inner {
+    max-width: 860px; margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .brand::before { content: "> "; color: var(--accent); }
+  nav { display: flex; align-items: center; gap: 20px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; }
+  nav a { color: var(--ink-soft); }
+  .icon-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: none;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    padding: 5px 10px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .icon-btn:hover { background: var(--ink); color: var(--bg); }
+
+  .nav-links { display: flex; align-items: center; gap: 20px; }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    header .inner { padding: 14px 18px; }
+    .brand { font-size: 11.5px; }
+  }
+
+  section { padding: 64px 24px; }
+  #top { padding: 88px 24px 64px; }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 5.5vw, 3.6rem);
+    line-height: 1.06;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .role {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 26px;
+  }
+  .role::before { content: "[ "; color: var(--ink-soft); }
+  .role::after { content: " ]"; color: var(--ink-soft); }
+  .hero-line {
+    font-family: var(--mono);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 62ch;
+    margin: 0 0 26px;
+    color: var(--ink);
+  }
+  .location {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    margin: 0 0 32px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary, .btn-secondary {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 11px 20px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+  .btn-primary:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); text-decoration: none; }
+  .btn-secondary { border: 1px solid var(--line-strong); color: var(--ink); }
+  .btn-secondary:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin: 0 0 12px;
+    letter-spacing: -0.005em;
+  }
+  .section-sub {
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin: 0 0 28px;
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Work cards ---------- */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .work-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    box-shadow: var(--shadow);
+  }
+  .work-tag-row {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .work-tag-row .date { color: var(--ink-soft); }
+  .work-card h3 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .work-card p.body { font-family: var(--mono); font-size: 0.88rem; line-height: 1.7; margin: 0; color: var(--ink); }
+  .work-card .note {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.01em;
+    color: var(--ink-soft);
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+
+  /* ---------- Stats ---------- */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .stat-cell { background: var(--bg-raised); border: 1px solid var(--line); padding: 22px; }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .stat-body { font-family: var(--mono); font-size: 0.85rem; line-height: 1.65; margin: 0; color: var(--ink-soft); }
+
+  /* ---------- Study / tool cards ---------- */
+  .study-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .study-card { background: var(--bg-raised); border: 1px solid var(--line); padding: 20px; box-shadow: var(--shadow); }
+  .study-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+  }
+  .study-tag::before { content: "// "; }
+  .study-card h3 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.02rem;
+    margin: 0 0 8px;
+  }
+  .study-card p.body { font-family: var(--mono); font-size: 0.84rem; line-height: 1.65; margin: 0 0 10px; color: var(--ink); }
+  .study-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .study-links a { font-family: var(--mono); font-size: 11px; }
+
+  /* ---------- Experience ---------- */
+  .exp-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  #experience .exp-row:last-child { border-bottom: 1px solid var(--line); }
+  .exp-row .company {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0 0 4px;
+  }
+  .exp-row .role-line { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+  .exp-row .dates {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  /* ---------- Contact ---------- */
+  #contact { padding-bottom: 96px; }
+  .contact-body { font-family: var(--mono); font-size: 0.95rem; line-height: 1.7; margin: 0 0 24px; max-width: 60ch; color: var(--ink); }
+  .contact-links { display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 13px; }
+  .contact-links a::before { content: "→ "; color: var(--ink-soft); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px;
+    text-align: center;
+  }
+  footer p {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+  }
+  footer a {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+
+  html[lang="en"] [data-lang="pt"],
+  html:not([lang="en"]) [data-lang="en"] { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-fade] { transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
 </head>
 <body>
-<x-dc>
-<helmet>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"/>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <style>
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: #FAFAF7; }
-    a { color: #0E5A4A; text-decoration: none; }
-    a:hover { color: #0E5A4A; text-decoration: underline; }
-    ::selection { background: #0E5A4A; color: #FAFAF7; }
-    [data-fade] { transition: opacity 0.7s ease, transform 0.7s ease; }
-  </style>
-</helmet>
 
-<div ref="{{ setRootRef }}" style="font-family: 'IBM Plex Sans', sans-serif; background: #FAFAF7; color: #1A1D21; min-height: 100vh;">
+<div id="scrollmeter"><i id="scrollbar"></i></div>
+<div id="posmark">[ 01 / 06 ]</div>
 
-  <!-- Header -->
-  <header data-screen-label="Header" style="position: sticky; top: 0; z-index: 10; background: rgba(250,250,247,0.92); backdrop-filter: blur(6px); border-bottom: 1px solid #E4E2DC;">
-    <div style="max-width: 840px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-      <a href="#top" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #1A1D21; font-weight: 500;">CARLOS ALBERTO BRITO</a>
-      <nav style="display: flex; align-items: center; gap: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;">
-        <a href="#work" style="color: #5C6670;">{{ t.navWork }}</a>
-        <a href="#projects" style="color: #5C6670;">{{ t.navProjects }}</a>
-        <a href="#experience" style="color: #5C6670;">{{ t.navExperience }}</a>
-        <a href="#contact" style="color: #5C6670;">{{ t.navContact }}</a>
-        <a href="https://github.com/carlosbrito92" target="_blank" rel="noopener noreferrer" style="color: #5C6670;">GitHub</a>
-        <button onClick="{{ toggleLang }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; background: none; border: 1px solid #1A1D21; color: #1A1D21; padding: 6px 12px; border-radius: 2px; cursor: pointer;">{{ t.toggleLabel }}</button>
-      </nav>
+<header>
+  <div class="inner">
+    <a href="#top" class="brand">CARLOS ALBERTO BRITO</a>
+    <nav>
+      <span class="nav-links">
+        <a href="#work" data-i18n="navWork">Projetos</a>
+        <a href="#projects" data-i18n="navProjects">Estudos</a>
+        <a href="#experience" data-i18n="navExperience">Experiência</a>
+        <a href="#contact" data-i18n="navContact">Contato</a>
+        <a href="https://github.com/carlosbrito92" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+      <span style="display:flex; align-items:center; gap:8px;">
+        <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">●</button>
+        <button id="langToggle" class="icon-btn" data-i18n="toggleLabel">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="top" class="wrap">
+  <p class="ascii-rule" aria-hidden="true">/////////////////////////////////////////////////////////////////////////////////</p>
+  <div style="height:28px;"></div>
+  <h1>Carlos Alberto Brito</h1>
+  <p class="role" data-i18n="role">Profissional de Prevenção a Fraudes e Compliance</p>
+  <p class="hero-line" data-i18n="heroLine">Ferramentas automatizadas geram volume. Eu entrego precisão — e quando o processo quebra, eu construo a ferramenta que o conserta.</p>
+  <p class="location" data-i18n="location">Belo Horizonte, Brasil · Trabalho remoto com empresas dos EUA desde 2024 · PT/EN</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary" data-i18n="btnContact">Contato</a>
+    <a href="https://www.linkedin.com/in/carlos-alberto-brito1992/" class="btn-secondary" data-i18n="btnLinkedin">LinkedIn</a>
+  </div>
+</section>
+
+<!-- Selected Work -->
+<section id="work" class="wrap" data-fade data-section-index="1">
+  <p class="eyebrow"><span class="section-index">01 /</span> <span data-i18n="workLabel">Projetos Selecionados</span></p>
+  <h2 data-i18n="workTitle">Trabalho real, riscos reais</h2>
+
+  <div class="work-grid" data-stagger>
+
+    <article class="work-card">
+      <p class="work-tag-row">
+        <span data-i18n="case1Tag">CASO 01 · EM PRODUÇÃO · CLIENTE ATIVO</span><span class="date">2025—</span>
+      </p>
+      <h3>PT Periodização</h3>
+      <p class="body" data-i18n="case1Body">Uma plataforma de periodização de treinos construída para um personal trainer em atuação — em produção com alunos reais hoje. Autenticação de alunos via identificadores de registro profissional, arquitetura multi-tenant e um fluxo desenhado a partir de como um treinador realmente planeja. React + Firebase, publicado na Vercel.</p>
+    </article>
+
+    <article class="work-card">
+      <p class="work-tag-row">
+        <span data-i18n="case2Tag">CASO 02 · FERRAMENTA INTERNA · IMPLANTADA</span><span class="date">2025–2026</span>
+      </p>
+      <h3 data-i18n="case2Title">Ferramenta Interna de Investigação OSINT</h3>
+      <p class="body" data-i18n="case2Body">Enquanto trabalhava em investigação de compliance para uma empresa de SaaS americana, esbarrei em uma restrição operacional que transformou a montagem de dossiês em um gargalo manual — com impacto mensurável no volume de produção. Em vez de abrir um chamado, construí a ferramenta: uma aplicação interna que automatizou a estruturação de dossiês, com lógica de fallback e parsers feitos especificamente para registros públicos brasileiros. Next.js + Supabase + extração assistida por LLM.</p>
+      <p class="note" data-i18n="case2Note">Proprietário — sem link público. Posso apresentar a arquitetura em uma entrevista.</p>
+    </article>
+
+    <article class="work-card">
+      <p class="work-tag-row">
+        <span data-i18n="case3Tag">CASO 03 · EM PRODUÇÃO · CLIENTE ATIVO</span><span class="date">2026—</span>
+      </p>
+      <h3 data-i18n="case3Title">Radar de Sinais de Investimento</h3>
+      <p class="body" data-i18n="case3Body">Um sistema de monitoramento em tempo real construído para um trader independente que opera swing trade na B3. Acompanha posições ativas contra níveis de meta e stop-loss usando dados reais de mercado, e envia alertas instantâneos no momento em que um limite é atingido — substituindo o acompanhamento manual durante o horário de pregão por notificações automatizadas e confiáveis. Web Push + Service Workers, cron externo para confiabilidade, Supabase para persistência.</p>
+      <p class="note" data-i18n="case3Note">O monitoramento de posições está no ar e em uso diário. Um segundo módulo planejado (painel semanal de mercado) já está especificado e aguarda input do cliente para avançar.</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- How I Work -->
+<section class="wrap" data-fade data-section-index="2">
+  <p class="eyebrow"><span class="section-index">02 /</span> <span data-i18n="howLabel">Como Eu Trabalho</span></p>
+  <h2 data-i18n="howTitle">O mesmo padrão, três empresas diferentes</h2>
+  <p class="section-sub" data-i18n="howSub">Encontrar o gargalo, resolver sem que peçam, medir o resultado.</p>
+
+  <div class="stats-grid" data-stagger>
+    <div class="stat-cell">
+      <p class="stat-num" data-i18n="stat1Num">+15% de eficiência</p>
+      <p class="stat-body" data-i18n="stat1Body">Em uma empresa de prevenção a fraudes, redesenhei fluxos de análise documental e treinei a equipe.</p>
     </div>
-  </header>
-
-  <!-- Hero -->
-  <section id="top" data-screen-label="Hero" style="max-width: 840px; margin: 0 auto; padding: 96px 24px 72px;">
-    <h1 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.08; margin: 0 0 12px; color: #1A1D21;">Carlos Alberto Brito</h1>
-    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; color: #0E5A4A; margin: 0 0 28px;">{{ t.role }}</p>
-    <p style="font-size: 1.15rem; line-height: 1.65; max-width: 620px; color: #1A1D21; margin: 0 0 28px;">{{ t.heroLine }}</p>
-    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.03em; color: #5C6670; margin: 0 0 32px;">{{ t.location }}</p>
-    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <a href="#contact" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; background: #1A1D21; color: #FAFAF7; padding: 12px 22px; border-radius: 2px;">{{ t.btnContact }}</a>
-      <a href="https://www.linkedin.com/in/carlos-alberto-brito1992/" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid #1A1D21; color: #1A1D21; padding: 12px 22px; border-radius: 2px;">{{ t.btnLinkedin }}</a>
+    <div class="stat-cell">
+      <p class="stat-num" data-i18n="stat2Num">−30% no ciclo</p>
+      <p class="stat-body" data-i18n="stat2Body">Na Teem, propus e implementei melhorias no fluxo de enriquecimento enquanto verificava manualmente mais de 4.300 contatos da área de saúde com taxa de erro próxima de zero.</p>
     </div>
-  </section>
-
-  <!-- Selected Work -->
-  <section id="work" data-screen-label="Selected Work" data-fade="true" style="max-width: 840px; margin: 0 auto; padding: 56px 24px; opacity: 0; transform: translateY(16px);">
-    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #5C6670; margin: 0 0 8px;">{{ t.workLabel }}</p>
-    <h2 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.6rem; margin: 0 0 32px; color: #1A1D21;">{{ t.workTitle }}</h2>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-
-      <article style="border: 1px solid #E4E2DC; background: #ffffff; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #0E5A4A; margin: 0; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-          <span>{{ t.case1Tag }}</span><span style="color: #5C6670;">2025—</span>
-        </p>
-        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.25rem; margin: 0; color: #1A1D21;">{{ t.case1Title }}</h3>
-        <p style="font-size: 0.98rem; line-height: 1.65; color: #1A1D21; margin: 0;">{{ t.case1Body }}</p>
-      </article>
-
-      <article style="border: 1px solid #E4E2DC; background: #ffffff; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #0E5A4A; margin: 0; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-          <span>{{ t.case2Tag }}</span><span style="color: #5C6670;">2025–2026</span>
-        </p>
-        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.25rem; margin: 0; color: #1A1D21;">{{ t.case2Title }}</h3>
-        <p style="font-size: 0.98rem; line-height: 1.65; color: #1A1D21; margin: 0;">{{ t.case2Body }}</p>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: #5C6670; margin-top: auto;">{{ t.case2Note }}</p>
-      </article>
-
-      <article style="border: 1px solid #E4E2DC; background: #ffffff; padding: 28px; display: flex; flex-direction: column; gap: 14px;">
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #0E5A4A; margin: 0; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-          <span>{{ t.case3Tag }}</span><span style="color: #5C6670;">2026—</span>
-        </p>
-        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.25rem; margin: 0; color: #1A1D21;">{{ t.case3Title }}</h3>
-        <p style="font-size: 0.98rem; line-height: 1.65; color: #1A1D21; margin: 0;">{{ t.case3Body }}</p>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.02em; color: #5C6670; margin-top: auto;">{{ t.case3Note }}</p>
-      </article>
-
+    <div class="stat-cell">
+      <p class="stat-num" data-i18n="stat3Num">1 ferramenta interna</p>
+      <p class="stat-body" data-i18n="stat3Body">Em uma empresa de SaaS americana, substituí um processo manual de dossiês por uma aplicação que projetei e construí — sem chamado, sem esperar aprovação.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- How I Work -->
-  <section data-screen-label="How I Work" data-fade="true" style="max-width: 840px; margin: 0 auto; padding: 56px 24px; opacity: 0; transform: translateY(16px);">
-    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #5C6670; margin: 0 0 8px;">{{ t.howLabel }}</p>
-    <h2 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.6rem; margin: 0 0 12px; color: #1A1D21;">{{ t.howTitle }}</h2>
-    <p style="font-size: 1rem; line-height: 1.65; color: #1A1D21; margin: 0 0 32px; max-width: 620px;">{{ t.howSub }}</p>
+<!-- Learning Projects -->
+<section id="projects" class="wrap" data-fade data-section-index="3">
+  <p class="eyebrow"><span class="section-index">03 /</span> <span data-i18n="projLabel">Projetos de Estudo</span></p>
+  <h2 data-i18n="projTitle">Construídos para aprender</h2>
+  <p class="section-sub" data-i18n="projSub">Projetos pessoais construídos para aprender — arquitetura, decisões de produto e execução full-stack. Não são trabalhos para clientes, e estão identificados como tal.</p>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px;">
+  <div class="study-grid" data-stagger>
+    <div class="study-card">
+      <p class="study-tag" data-i18n="studyTag">ESTUDO</p>
+      <h3>Kino</h3>
+      <p class="body" data-i18n="kinoBody">App de diário de filmes e acompanhamento social. Fastify + PostgreSQL + React Native (Expo), monorepo pnpm.</p>
+    </div>
+    <div class="study-card">
+      <p class="study-tag" data-i18n="studyTag">ESTUDO</p>
+      <h3>Fridge Kanban</h3>
+      <p class="body" data-i18n="fridgeBody">Kanban familiar self-hosted rodando 24/7 em um tablet na cozinha. PWA, entrada por voz, Docker.</p>
+    </div>
+    <div class="study-card">
+      <p class="study-tag" data-i18n="studyTag">ESTUDO</p>
+      <h3>CNPJ Intel</h3>
+      <p class="body" data-i18n="cnpjBody">CLI Python multi-agente para relatórios de inteligência empresarial (OSINT). 41 testes passando.</p>
+      <a href="https://github.com/carlosbrito92/cnpj-intel" target="_blank" rel="noopener noreferrer" data-i18n="cnpjLink">Ver no GitHub →</a>
+    </div>
+    <div class="study-card">
+      <p class="study-tag" data-i18n="studyTag">ESTUDO</p>
+      <h3>Household Finance</h3>
+      <p class="body" data-i18n="financeBody">Dashboard financeiro para casais com categorização assistida por IA. Firebase + Vercel.</p>
+      <div class="study-links">
+        <a href="https://household-dashboard-eight.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="financeLiveLink">Acessar app →</a>
+        <a href="https://github.com/carlosbrito92/household-dashboard" target="_blank" rel="noopener noreferrer" data-i18n="financeCodeLink">Ver no GitHub →</a>
+      </div>
+    </div>
+    <div class="study-card">
+      <p class="study-tag" data-i18n="studyTag">ESTUDO</p>
+      <h3>Projeto Célula</h3>
+      <p class="body" data-i18n="celulaBody">App multiplayer para atividades de células de igreja — jogos sincronizados em tempo real, construídos com React, Capacitor e Playroom Kit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Python Tools -->
+<section id="python-tools" class="wrap" data-fade data-section-index="4">
+  <p class="eyebrow"><span class="section-index">04 /</span> <span data-i18n="pyLabel">Ferramentas Python</span></p>
+  <h2 data-i18n="pyTitle">Automações pequenas, uso real</h2>
+  <p class="section-sub" data-i18n="pySub">Scripts e bots que resolvem um problema específico do dia a dia — meu ou de alguém próximo. Não são produtos, mas rodam de verdade.</p>
+
+  <div class="study-grid" data-stagger>
+    <div class="study-card">
+      <p class="study-tag" data-i18n="pyToolTag">FERRAMENTA</p>
+      <h3 data-i18n="gupyTitle">Bot de Vagas Gupy — BH</h3>
+      <p class="body" data-i18n="gupyBody">Bot de Telegram em Python que monitora novas vagas publicadas na Gupy e notifica automaticamente em grupos, com filtro por área de interesse (Dados, TI, Fiscal etc.) via comandos do próprio bot. Adaptado de um projeto open-source focado em São Paulo para cobrir Belo Horizonte e região metropolitana.</p>
+      <a href="https://github.com/carlosbrito92/vagas-gupy-mg-telegram-bot" target="_blank" rel="noopener noreferrer" data-i18n="gupyLink">Ver no GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="wrap" data-fade data-section-index="5">
+  <p class="eyebrow"><span class="section-index">05 /</span> <span data-i18n="expLabel">Experiência</span></p>
+  <h2 data-i18n="expTitle">Linha do tempo</h2>
+
+  <div>
+    <div class="exp-row">
       <div>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 1.6rem; font-weight: 500; color: #0E5A4A; margin: 0 0 8px;">{{ t.stat1Num }}</p>
-        <p style="font-size: 0.95rem; line-height: 1.6; color: #1A1D21; margin: 0;">{{ t.stat1Body }}</p>
+        <p class="company">Teem</p>
+        <p class="role-line" data-i18n="teemRole">Especialista em Enriquecimento de Dados · Remoto (EUA)</p>
       </div>
+      <p class="dates">Dec 2024 — Jun 2026</p>
+    </div>
+    <div class="exp-row">
       <div>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 1.6rem; font-weight: 500; color: #0E5A4A; margin: 0 0 8px;">{{ t.stat2Num }}</p>
-        <p style="font-size: 0.95rem; line-height: 1.6; color: #1A1D21; margin: 0;">{{ t.stat2Body }}</p>
+        <p class="company">American SaaS company</p>
+        <p class="role-line" data-i18n="saasRole">Analista de Dados / Investigador de Casos · Remoto (EUA)</p>
       </div>
+      <p class="dates">Jun 2025 — Jun 2026</p>
+    </div>
+    <div class="exp-row">
       <div>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 1.6rem; font-weight: 500; color: #0E5A4A; margin: 0 0 8px;">{{ t.stat3Num }}</p>
-        <p style="font-size: 0.95rem; line-height: 1.6; color: #1A1D21; margin: 0;">{{ t.stat3Body }}</p>
+        <p class="company">PJUS</p>
+        <p class="role-line" data-i18n="pjusRole">Assistente de Prevenção a Fraudes · Belo Horizonte</p>
       </div>
+      <p class="dates">Dec 2024 — Jan 2025</p>
     </div>
-  </section>
-
-  <!-- Learning Projects -->
-  <section id="projects" data-screen-label="Learning Projects" data-fade="true" style="max-width: 840px; margin: 0 auto; padding: 56px 24px; opacity: 0; transform: translateY(16px);">
-    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #5C6670; margin: 0 0 8px;">{{ t.projLabel }}</p>
-    <h2 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.6rem; margin: 0 0 12px; color: #1A1D21;">{{ t.projTitle }}</h2>
-    <p style="font-size: 1rem; line-height: 1.65; color: #1A1D21; margin: 0 0 28px; max-width: 620px;">{{ t.projSub }}</p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-      <div style="border: 1px solid #E4E2DC; padding: 20px;">
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6670; margin: 0 0 10px;">{{ t.studyTag }}</p>
-        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 8px; color: #1A1D21;">Kino</h3>
-        <p style="font-size: 0.9rem; line-height: 1.55; color: #1A1D21; margin: 0;">{{ t.kinoBody }}</p>
+    <div class="exp-row">
+      <div>
+        <p class="company">who.</p>
+        <p class="role-line" data-i18n="whoRole">Analista de Qualidade Jr. II · Belo Horizonte</p>
       </div>
-      <div style="border: 1px solid #E4E2DC; padding: 20px;">
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6670; margin: 0 0 10px;">{{ t.studyTag }}</p>
-        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 8px; color: #1A1D21;">Fridge Kanban</h3>
-        <p style="font-size: 0.9rem; line-height: 1.55; color: #1A1D21; margin: 0;">{{ t.fridgeBody }}</p>
-      </div>
-      <div style="border: 1px solid #E4E2DC; padding: 20px;">
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6670; margin: 0 0 10px;">{{ t.studyTag }}</p>
-        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 8px; color: #1A1D21;">CNPJ Intel</h3>
-        <p style="font-size: 0.9rem; line-height: 1.55; color: #1A1D21; margin: 0 0 10px;">{{ t.cnpjBody }}</p>
-        <a href="https://github.com/carlosbrito92/cnpj-intel" target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;">{{ t.cnpjLink }}</a>
-      </div>
-      <div style="border: 1px solid #E4E2DC; padding: 20px;">
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6670; margin: 0 0 10px;">{{ t.studyTag }}</p>
-        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 8px; color: #1A1D21;">Household Finance</h3>
-        <p style="font-size: 0.9rem; line-height: 1.55; color: #1A1D21; margin: 0 0 10px;">{{ t.financeBody }}</p>
-        <div style="display: flex; gap: 16px;">
-          <a href="https://household-dashboard-eight.vercel.app" target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;">{{ t.financeLiveLink }}</a>
-          <a href="https://github.com/carlosbrito92/household-dashboard" target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;">{{ t.financeCodeLink }}</a>
-        </div>
-      </div>
-      <div style="border: 1px solid #E4E2DC; padding: 20px;">
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6670; margin: 0 0 10px;">{{ t.studyTag }}</p>
-        <h3 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 8px; color: #1A1D21;">Projeto Célula</h3>
-        <p style="font-size: 0.9rem; line-height: 1.55; color: #1A1D21; margin: 0;">{{ t.celulaBody }}</p>
-      </div>
+      <p class="dates">May 2021 — Apr 2024</p>
     </div>
-  </section>
-
-  <!-- Experience -->
-  <section id="experience" data-screen-label="Experience" data-fade="true" style="max-width: 840px; margin: 0 auto; padding: 56px 24px; opacity: 0; transform: translateY(16px);">
-    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #5C6670; margin: 0 0 8px;">{{ t.expLabel }}</p>
-    <h2 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.6rem; margin: 0 0 32px; color: #1A1D21;">{{ t.expTitle }}</h2>
-
-    <div style="display: flex; flex-direction: column;">
-      <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid #E4E2DC;">
-        <div>
-          <p style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 4px; color: #1A1D21;">Teem</p>
-          <p style="font-size: 0.92rem; color: #5C6670; margin: 0;">{{ t.teemRole }}</p>
-        </div>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #5C6670; margin: 0; white-space: nowrap;">Dec 2024 — Jun 2026</p>
+    <div class="exp-row">
+      <div>
+        <p class="company">AeC</p>
+        <p class="role-line" data-i18n="aecRole">Analista de Documentos · Belo Horizonte</p>
       </div>
-      <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid #E4E2DC;">
-        <div>
-          <p style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 4px; color: #1A1D21;">American SaaS company</p>
-          <p style="font-size: 0.92rem; color: #5C6670; margin: 0;">{{ t.saasRole }}</p>
-        </div>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #5C6670; margin: 0; white-space: nowrap;">Jun 2025 — Jun 2026</p>
-      </div>
-      <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid #E4E2DC;">
-        <div>
-          <p style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 4px; color: #1A1D21;">PJUS</p>
-          <p style="font-size: 0.92rem; color: #5C6670; margin: 0;">{{ t.pjusRole }}</p>
-        </div>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #5C6670; margin: 0; white-space: nowrap;">Dec 2024 — Jan 2025</p>
-      </div>
-      <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid #E4E2DC;">
-        <div>
-          <p style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 4px; color: #1A1D21;">who.</p>
-          <p style="font-size: 0.92rem; color: #5C6670; margin: 0;">{{ t.whoRole }}</p>
-        </div>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #5C6670; margin: 0; white-space: nowrap;">May 2021 — Apr 2024</p>
-      </div>
-      <div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid #E4E2DC; border-bottom: 1px solid #E4E2DC;">
-        <div>
-          <p style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 4px; color: #1A1D21;">AeC</p>
-          <p style="font-size: 0.92rem; color: #5C6670; margin: 0;">{{ t.aecRole }}</p>
-        </div>
-        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #5C6670; margin: 0; white-space: nowrap;">Aug 2018 — Sep 2020</p>
-      </div>
+      <p class="dates">Aug 2018 — Sep 2020</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Contact -->
-  <section id="contact" data-screen-label="Contact" data-fade="true" style="max-width: 840px; margin: 0 auto; padding: 56px 24px 96px; opacity: 0; transform: translateY(16px);">
-    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #5C6670; margin: 0 0 8px;">{{ t.contactLabel }}</p>
-    <h2 style="font-family: 'IBM Plex Serif', serif; font-weight: 600; font-size: 1.6rem; margin: 0 0 16px; color: #1A1D21;">{{ t.contactTitle }}</h2>
-    <p style="font-size: 1.05rem; line-height: 1.65; color: #1A1D21; margin: 0 0 24px; max-width: 560px;">{{ t.contactBody }}</p>
-    <div style="display: flex; flex-direction: column; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 14px;">
-      <a href="mailto:carlosalberts18@gmail.com" style="color: #0E5A4A;">carlosalberts18@gmail.com</a>
-      <a href="https://www.linkedin.com/in/carlos-alberto-brito1992/" style="color: #0E5A4A;">linkedin.com/in/carlos-albertobrito1992</a>
-    </div>
-  </section>
+<!-- Contact -->
+<section id="contact" class="wrap" data-fade data-section-index="6">
+  <p class="eyebrow"><span class="section-index">06 /</span> <span data-i18n="contactLabel">Contato</span></p>
+  <h2 data-i18n="contactTitle">Aberto a vagas remotas</h2>
+  <p class="contact-body" data-i18n="contactBody">Aberto a vagas remotas em operações de compliance, trust &amp; safety e operações de negócio.</p>
+  <div class="contact-links">
+    <a href="mailto:carlosalberts18@gmail.com">carlosalberts18@gmail.com</a>
+    <a href="https://www.linkedin.com/in/carlos-alberto-brito1992/">linkedin.com/in/carlos-albertobrito1992</a>
+  </div>
+</section>
 
-  <footer style="border-top: 1px solid #E4E2DC; padding: 24px; text-align: center;">
-    <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #5C6670; margin: 0 0 8px;">carlosbritodev.social.br</p>
-    <a href="https://github.com/carlosbrito92" target="_blank" rel="noopener noreferrer" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #5C6670;">github.com/carlosbrito92</a>
-  </footer>
+<footer>
+  <p class="ascii-rule" aria-hidden="true" style="margin-bottom:16px;">-----------------------------------------------------------------------------------</p>
+  <p>carlosbritodev.social.br</p>
+  <a href="https://github.com/carlosbrito92" target="_blank" rel="noopener noreferrer">github.com/carlosbrito92</a>
+</footer>
 
-</div>
-
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  state = { lang: 'en' };
-
-  translations = {
+<script>
+(function () {
+  var translations = {
     en: {
       toggleLabel: 'PT-BR',
       navWork: 'Work', navProjects: 'Projects', navExperience: 'Experience', navContact: 'Contact',
@@ -225,7 +606,7 @@ class Component extends DCLogic {
       location: 'Belo Horizonte, Brazil · Working remotely with US companies since 2024 · PT/EN',
       btnContact: 'Contact', btnLinkedin: 'LinkedIn',
       workLabel: 'Selected Work', workTitle: 'Real work, real stakes',
-      case1Tag: 'CASE 01 · IN PRODUCTION · ACTIVE CLIENT', case1Title: 'PT Periodização',
+      case1Tag: 'CASE 01 · IN PRODUCTION · ACTIVE CLIENT',
       case1Body: 'A training periodization platform built for a working personal trainer — in production with real students today. Student authentication via professional-registry identifiers, multi-tenant architecture, and a workflow designed around how a trainer actually plans. React + Firebase, deployed on Vercel.',
       case2Tag: 'CASE 02 · INTERNAL TOOL · DEPLOYED', case2Title: 'Internal OSINT Investigation Tool',
       case2Body: 'While working in compliance investigation for an American SaaS company, I hit an operational restriction that turned dossier assembly into a manual bottleneck — with measurable impact on production volume. Instead of opening a ticket, I built the tool: an internal application that automated dossier structuring, with fallback logic and parsers built specifically for Brazilian public registries. Next.js + Supabase + LLM-assisted extraction.',
@@ -249,6 +630,12 @@ class Component extends DCLogic {
       financeLiveLink: 'Live app →',
       financeCodeLink: 'View on GitHub →',
       celulaBody: 'Multiplayer app for church small-group activities — real-time synced games built with React, Capacitor, and Playroom Kit.',
+      pyLabel: 'Python Tools', pyTitle: 'Small automations, real use',
+      pySub: "Scripts and bots that solve one specific everyday problem — mine or someone close to me. Not products, but they actually run.",
+      pyToolTag: 'TOOL',
+      gupyTitle: 'Gupy Job Bot — Belo Horizonte',
+      gupyBody: 'A Python Telegram bot that monitors new job postings on Gupy and notifies groups automatically, with area-of-interest filtering (Data, IT, Tax, etc.) via bot commands. Adapted from an open-source project focused on São Paulo to cover Belo Horizonte and its metro region.',
+      gupyLink: 'View on GitHub →',
       expLabel: 'Experience', expTitle: 'Timeline',
       teemRole: 'Data Enrichment Specialist · Remote (US)',
       saasRole: 'Data Analyst / Case Investigator · Remote (US)',
@@ -266,7 +653,7 @@ class Component extends DCLogic {
       location: 'Belo Horizonte, Brasil · Trabalho remoto com empresas dos EUA desde 2024 · PT/EN',
       btnContact: 'Contato', btnLinkedin: 'LinkedIn',
       workLabel: 'Projetos Selecionados', workTitle: 'Trabalho real, riscos reais',
-      case1Tag: 'CASO 01 · EM PRODUÇÃO · CLIENTE ATIVO', case1Title: 'PT Periodização',
+      case1Tag: 'CASO 01 · EM PRODUÇÃO · CLIENTE ATIVO',
       case1Body: 'Uma plataforma de periodização de treinos construída para um personal trainer em atuação — em produção com alunos reais hoje. Autenticação de alunos via identificadores de registro profissional, arquitetura multi-tenant e um fluxo desenhado a partir de como um treinador realmente planeja. React + Firebase, publicado na Vercel.',
       case2Tag: 'CASO 02 · FERRAMENTA INTERNA · IMPLANTADA', case2Title: 'Ferramenta Interna de Investigação OSINT',
       case2Body: 'Enquanto trabalhava em investigação de compliance para uma empresa de SaaS americana, esbarrei em uma restrição operacional que transformou a montagem de dossiês em um gargalo manual — com impacto mensurável no volume de produção. Em vez de abrir um chamado, construí a ferramenta: uma aplicação interna que automatizou a estruturação de dossiês, com lógica de fallback e parsers feitos especificamente para registros públicos brasileiros. Next.js + Supabase + extração assistida por LLM.',
@@ -290,6 +677,12 @@ class Component extends DCLogic {
       financeLiveLink: 'Acessar app →',
       financeCodeLink: 'Ver no GitHub →',
       celulaBody: 'App multiplayer para atividades de células de igreja — jogos sincronizados em tempo real, construídos com React, Capacitor e Playroom Kit.',
+      pyLabel: 'Ferramentas Python', pyTitle: 'Automações pequenas, uso real',
+      pySub: 'Scripts e bots que resolvem um problema específico do dia a dia — meu ou de alguém próximo. Não são produtos, mas rodam de verdade.',
+      pyToolTag: 'FERRAMENTA',
+      gupyTitle: 'Bot de Vagas Gupy — BH',
+      gupyBody: 'Bot de Telegram em Python que monitora novas vagas publicadas na Gupy e notifica automaticamente em grupos, com filtro por área de interesse (Dados, TI, Fiscal etc.) via comandos do próprio bot. Adaptado de um projeto open-source focado em São Paulo para cobrir Belo Horizonte e região metropolitana.',
+      gupyLink: 'Ver no GitHub →',
       expLabel: 'Experiência', expTitle: 'Linha do tempo',
       teemRole: 'Especialista em Enriquecimento de Dados · Remoto (EUA)',
       saasRole: 'Analista de Dados / Investigador de Casos · Remoto (EUA)',
@@ -301,39 +694,128 @@ class Component extends DCLogic {
     }
   };
 
-  toggleLang = () => {
-    this.setState((s) => ({ lang: s.lang === 'en' ? 'pt' : 'en' }));
-  };
+  var LANG_KEY = 'cb_lang';
+  var THEME_KEY = 'cb_theme';
+  var htmlEl = document.documentElement;
 
-  componentDidMount() {
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const root = this.rootEl;
-    if (!root) return;
-    const els = root.querySelectorAll('[data-fade]');
-    if (reduced) {
-      els.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; });
-      return;
+  function getInitialLang() {
+    try {
+      var saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'pt') return saved;
+    } catch (e) {}
+    return 'pt';
+  }
+
+  function applyLang(lang) {
+    var t = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    htmlEl.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  }
+
+  var currentLang = getInitialLang();
+  applyLang(currentLang);
+
+  document.getElementById('langToggle').addEventListener('click', function () {
+    currentLang = currentLang === 'en' ? 'pt' : 'en';
+    applyLang(currentLang);
+  });
+
+  function getInitialTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    return 'light';
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      htmlEl.setAttribute('data-theme', 'dark');
+      document.getElementById('themeToggle').textContent = '○';
+    } else {
+      htmlEl.removeAttribute('data-theme');
+      document.getElementById('themeToggle').textContent = '●';
     }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  }
+
+  var currentTheme = getInitialTheme();
+  applyTheme(currentTheme);
+
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    applyTheme(currentTheme);
+  });
+
+  // Scroll progress + position marker
+  var scrollbar = document.getElementById('scrollbar');
+  var posmark = document.getElementById('posmark');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section-index]'));
+  var totalSections = sections.length;
+
+  function updateScroll() {
+    var doc = document.documentElement;
+    var scrollTop = doc.scrollTop || document.body.scrollTop;
+    var scrollHeight = (doc.scrollHeight || document.body.scrollHeight) - doc.clientHeight;
+    var pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    scrollbar.style.width = pct + '%';
+
+    var current = 0;
+    sections.forEach(function (sec, i) {
+      var rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.5) current = i;
+    });
+    posmark.textContent = '[ 0' + (current + 1) + ' / 0' + totalSections + ' ]';
+  }
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
+
+  // Fade-in on scroll (sections)
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fadeEls = document.querySelectorAll('[data-fade]');
+  if (reduced || !('IntersectionObserver' in window)) {
+    fadeEls.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'none';
+          entry.target.classList.add('is-visible');
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
-    els.forEach((el) => io.observe(el));
+    }, { threshold: 0.12 });
+    fadeEls.forEach(function (el) { io.observe(el); });
   }
 
-  renderVals() {
-    return {
-      setRootRef: (el) => { this.rootEl = el; },
-      t: this.translations[this.state.lang],
-      toggleLang: this.toggleLang
-    };
+  // Stagger on card grids
+  if (!reduced && 'IntersectionObserver' in window) {
+    var staggerGrids = document.querySelectorAll('[data-stagger]');
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var kids = Array.prototype.slice.call(entry.target.children);
+          kids.forEach(function (child, i) {
+            child.style.opacity = '0';
+            child.style.transform = 'translateY(10px)';
+            child.style.transition = 'opacity 0.45s cubic-bezier(0.2,0.8,0.2,1), transform 0.45s cubic-bezier(0.2,0.8,0.2,1)';
+            setTimeout(function () {
+              child.style.opacity = '1';
+              child.style.transform = 'none';
+            }, 70 * i);
+          });
+          sio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    staggerGrids.forEach(function (grid) { sio.observe(grid); });
   }
-}
+})();
 </script>
+
 </body>
 </html>
