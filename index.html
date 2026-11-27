@@ -456,7 +456,16 @@
 
     <article class="work-card">
       <p class="work-tag-row">
-        <span data-i18n="case4Tag">CASO 04 · APVS · EM ANDAMENTO</span><span class="date">2026—</span>
+        <span data-i18n="caseConcTag">CASO 04 · BETA PRIVADO · COM CLIENTE</span><span class="date">2026—</span>
+      </p>
+      <h3 data-i18n="caseConcTitle">Plataforma de Simulados para Concursos</h3>
+      <p class="body" data-i18n="caseConcBody">Plataforma para concurseiros: a pessoa escolhe o concurso, gera um simulado montado pelo peso de cada disciplina no edital, responde e recebe um relatório de acertos e erros por disciplina e assunto, com indicação de onde focar. As questões vêm de provas reais da banca, e cada uma é ligada ao item do edital que cobra. Editais e provas passam por um pipeline próprio, de PDF para Markdown e depois para JSON validado, antes de chegar ao banco. Next.js + Clerk + Supabase, publicado na Vercel.</p>
+      <p class="note" data-i18n="caseConcNote">Em beta privado com três testers. Posso mostrar a plataforma em uma entrevista.</p>
+    </article>
+
+    <article class="work-card">
+      <p class="work-tag-row">
+        <span data-i18n="case4Tag">CASO 05 · APVS · EM ANDAMENTO</span><span class="date">2026—</span>
       </p>
       <h3 data-i18n="case4Title">Mapeamento de Processos de Cobrança</h3>
       <p class="body" data-i18n="case4Body">Parti dos materiais consolidados da empresa sobre os processos e acompanhei de perto o trabalho dos analistas de Contas a Receber e Cobrança, para entender como o processo funciona na prática, não só como está descrito. O mapeamento mostra onde o fluxo trava, quais regras de negócio sustentam cada etapa e onde as áreas se cruzam, e é a base das propostas de melhoria que levo para as reuniões de decisão.</p>
@@ -465,7 +474,7 @@
 
     <article class="work-card">
       <p class="work-tag-row">
-        <span data-i18n="case5Tag">CASO 05 · APVS · EM ANDAMENTO</span><span class="date">2026—</span>
+        <span data-i18n="case5Tag">CASO 06 · APVS · EM ANDAMENTO</span><span class="date">2026—</span>
       </p>
       <h3 data-i18n="case5Title">Diagramas BPMN e POPs</h3>
       <p class="body" data-i18n="case5Body">Transformei o mapeamento em diagramas BPMN e, a partir deles, escrevi os POPs do setor. Fiz em HTML porque abre direto no navegador das máquinas da operação, sem portal nem instalação, e usei fluxos Mermaid interativos porque diagrama estático não segura a atenção de quem ainda está aprendendo. Cada POP tem uma versão de consulta rápida e outra detalhada, que fica como registro do processo. Quando uma regra muda, o POP é substituído e apresentado ao time como versão nova. Tudo fica num site interno de conhecimento operacional.</p>
@@ -474,7 +483,7 @@
 
     <article class="work-card">
       <p class="work-tag-row">
-        <span data-i18n="case6Tag">CASO 06 · APVS · EM DESENVOLVIMENTO</span><span class="date">2026—</span>
+        <span data-i18n="case6Tag">CASO 07 · APVS · EM DESENVOLVIMENTO</span><span class="date">2026—</span>
       </p>
       <h3 data-i18n="case6Title">Painel do Analista e Homologação</h3>
       <p class="body" data-i18n="case6Body">Estou construindo o painel do analista, que reúne o material instrutivo do setor separado por tema, num formato auditável: as mudanças de regra ficam registradas ali, num lugar só. As provas de homologação do fim do treinamento são montadas a partir desse material. Junto com o painel, montei o checklist de acompanhamento prático usado para homologar os jovens aprendizes da Cobrança.</p>
@@ -542,6 +551,7 @@
       <p class="study-tag">BETA</p>
       <h3>Projeto Célula</h3>
       <p class="body" data-i18n="celulaBody">App para células de igreja: biblioteca de pregações, quebra-gelos e jogos multiplayer em tempo real pelo celular. PWA e Android (Capacitor). React, Playroom Kit, Neon, Vercel. Em beta com líderes de célula.</p>
+      <a href="https://github.com/carlosbrito92/projeto-celula" target="_blank" rel="noopener noreferrer" data-i18n="cnpjLink">Ver no GitHub →</a>
     </div>
   </div>
 </section>
@@ -572,7 +582,6 @@
       <div>
         <p class="company">APVS</p>
         <p class="role-line" data-i18n="apvsRole">Analista de Processos e Treinamentos · Belo Horizonte</p>
-        <p class="role-line exp-desc" data-i18n="apvsDesc">Mapeamento de processos e proposta de melhorias em Contas a Receber e Cobrança, com autonomia para definir prioridades. Sento ao lado dos analistas para ver o processo na prática, desenho os BPMNs, escrevo os POPs e mantenho o painel do analista e o checklist de homologação dos jovens aprendizes. A coordenação me chamou para dois projetos paralelos: o controle de prazos dos projetos da área no Trello e a migração do atendimento automatizado de WhatsApp para uma nova plataforma, em que acompanho as reuniões e testo o fluxo novo usando o mapeamento atual como referência.</p>
       </div>
       <p class="dates" data-i18n="apvsDates">Out 2026 — Atual</p>
     </div>
@@ -650,11 +659,14 @@
       case3Tag: 'CASE 03 · IN PRODUCTION · ACTIVE CLIENT', case3Title: 'Investment Signal Radar',
       case3Body: "A real-time monitoring system built for an independent swing trader operating on Brazil's B3 stock exchange. Tracks live positions against target and stop-loss levels using real market data, and pushes instant alerts the moment a threshold is hit — replacing manual, market-hours babysitting with automated, reliable notifications. Web Push + Service Workers, external cron for reliability, Supabase for persistence.",
       case3Note: 'Position monitoring is live and in daily use. A planned second module (weekly market dashboard) is scoped and pending client input to move forward.',
-      case4Tag: 'CASE 04 · APVS · IN PROGRESS', case4Title: 'Collections Process Mapping',
+      caseConcTag: 'CASE 04 · PRIVATE BETA · WITH A CLIENT', caseConcTitle: 'Practice Test Platform for Public Exams',
+      caseConcBody: 'A platform for people preparing for Brazilian public-service exams: you pick the exam, generate a practice test weighted by how much each subject counts in the official notice, answer it, and get a report of hits and misses by subject and topic, with where to focus next. Questions come from the exam board\'s past papers, and each one is linked to the item of the notice it tests. Notices and past papers go through my own pipeline, from PDF to Markdown to validated JSON, before they reach the database. Next.js + Clerk + Supabase, deployed on Vercel.',
+      caseConcNote: 'In private beta with three testers. Happy to walk through the platform in an interview.',
+      case4Tag: 'CASE 05 · APVS · IN PROGRESS', case4Title: 'Collections Process Mapping',
       case4Body: 'I started from the consolidated process materials of the company and followed the Accounts Receivable and Collections analysts closely, to understand how the process works in practice, not just how it is written down. The map shows where the flow gets stuck, which business rules sit behind each step, and where teams overlap. It is the base for the improvement proposals I take to decision meetings.',
-      case5Tag: 'CASE 05 · APVS · IN PROGRESS', case5Title: 'BPMN Diagrams & SOPs',
+      case5Tag: 'CASE 06 · APVS · IN PROGRESS', case5Title: 'BPMN Diagrams & SOPs',
       case5Body: 'I turned the process map into BPMN diagrams and wrote the team\'s SOPs from them. I built them in HTML because they open straight in the browser on the operations machines, with no portal or install, and used interactive Mermaid flows because a static diagram doesn\'t hold the attention of someone still learning. Each SOP has a quick-reference version and a detailed one that stands as the process record. When a rule changes, the SOP is replaced and presented to the team as a new version. Everything sits on an internal operations knowledge site.',
-      case6Tag: 'CASE 06 · APVS · IN DEVELOPMENT', case6Title: 'Analyst Hub & Sign-off',
+      case6Tag: 'CASE 07 · APVS · IN DEVELOPMENT', case6Title: 'Analyst Hub & Sign-off',
       case6Body: 'I\'m building the analyst hub, which brings the team\'s training material together by topic in an auditable format: rule changes are recorded there, in one place. The sign-off tests at the end of training are built from this material. Alongside the hub, I put together the hands-on observation checklist used to sign off the Collections trainees.',
       apvsNote: 'Internal to the company — no public link. Happy to explain the approach in an interview.',
       howLabel: 'How I Work', howTitle: 'Three companies, three examples',
@@ -681,7 +693,6 @@
       gupyLink: 'View on GitHub →',
       expLabel: 'Experience', expTitle: 'Timeline',
       apvsRole: 'Process & Training Analyst · Belo Horizonte',
-      apvsDesc: 'Process mapping and improvement proposals in Accounts Receivable and Collections, with autonomy to set priorities. I sit next to the analysts to see the process in practice, draw the BPMN diagrams, write the SOPs, and maintain the analyst hub and the trainee sign-off checklist. My manager brought me into two parallel projects: tracking deadlines for the area\'s projects in Trello, and moving the automated WhatsApp service to a new platform, where I join the meetings and test the new flow against the current process map.',
       apvsDates: 'Oct 2026 — Present',
       saasCompany: 'American SaaS company', teemDates: 'Dec 2024 — Jun 2026', saasDates: 'Jun 2025 — Jun 2026', pjusDates: 'Dec 2024 — Jan 2025', whoDates: 'May 2021 — Apr 2024', aecDates: 'Aug 2018 — Sep 2020',
       teemRole: 'Data Enrichment Specialist · Remote (US)',
@@ -708,11 +719,14 @@
       case3Tag: 'CASO 03 · EM PRODUÇÃO · CLIENTE ATIVO', case3Title: 'Radar de Sinais de Investimento',
       case3Body: 'Um sistema de monitoramento em tempo real construído para um trader independente que opera swing trade na B3. Acompanha posições ativas contra níveis de meta e stop-loss usando dados reais de mercado e envia alertas instantâneos no momento em que um limite é atingido — substituindo o acompanhamento manual durante o horário de pregão por notificações automatizadas e confiáveis. Web Push + Service Workers, cron externo para confiabilidade, Supabase para persistência.',
       case3Note: 'O monitoramento de posições está no ar e em uso diário. Um segundo módulo planejado (painel semanal de mercado) já está especificado e aguarda retorno do cliente para avançar.',
-      case4Tag: 'CASO 04 · APVS · EM ANDAMENTO', case4Title: 'Mapeamento de Processos de Cobrança',
+      caseConcTag: 'CASO 04 · BETA PRIVADO · COM CLIENTE', caseConcTitle: 'Plataforma de Simulados para Concursos',
+      caseConcBody: 'Plataforma para concurseiros: a pessoa escolhe o concurso, gera um simulado montado pelo peso de cada disciplina no edital, responde e recebe um relatório de acertos e erros por disciplina e assunto, com indicação de onde focar. As questões vêm de provas reais da banca, e cada uma é ligada ao item do edital que cobra. Editais e provas passam por um pipeline próprio, de PDF para Markdown e depois para JSON validado, antes de chegar ao banco. Next.js + Clerk + Supabase, publicado na Vercel.',
+      caseConcNote: 'Em beta privado com três testers. Posso mostrar a plataforma em uma entrevista.',
+      case4Tag: 'CASO 05 · APVS · EM ANDAMENTO', case4Title: 'Mapeamento de Processos de Cobrança',
       case4Body: 'Parti dos materiais consolidados da empresa sobre os processos e acompanhei de perto o trabalho dos analistas de Contas a Receber e Cobrança, para entender como o processo funciona na prática, não só como está descrito. O mapeamento mostra onde o fluxo trava, quais regras de negócio sustentam cada etapa e onde as áreas se cruzam, e é a base das propostas de melhoria que levo para as reuniões de decisão.',
-      case5Tag: 'CASO 05 · APVS · EM ANDAMENTO', case5Title: 'Diagramas BPMN e POPs',
+      case5Tag: 'CASO 06 · APVS · EM ANDAMENTO', case5Title: 'Diagramas BPMN e POPs',
       case5Body: 'Transformei o mapeamento em diagramas BPMN e, a partir deles, escrevi os POPs do setor. Fiz em HTML porque abre direto no navegador das máquinas da operação, sem portal nem instalação, e usei fluxos Mermaid interativos porque diagrama estático não segura a atenção de quem ainda está aprendendo. Cada POP tem uma versão de consulta rápida e outra detalhada, que fica como registro do processo. Quando uma regra muda, o POP é substituído e apresentado ao time como versão nova. Tudo fica num site interno de conhecimento operacional.',
-      case6Tag: 'CASO 06 · APVS · EM DESENVOLVIMENTO', case6Title: 'Painel do Analista e Homologação',
+      case6Tag: 'CASO 07 · APVS · EM DESENVOLVIMENTO', case6Title: 'Painel do Analista e Homologação',
       case6Body: 'Estou construindo o painel do analista, que reúne o material instrutivo do setor separado por tema, num formato auditável: as mudanças de regra ficam registradas ali, num lugar só. As provas de homologação do fim do treinamento são montadas a partir desse material. Junto com o painel, montei o checklist de acompanhamento prático usado para homologar os jovens aprendizes da Cobrança.',
       apvsNote: 'Interno da empresa — sem link público. Posso explicar a abordagem em uma entrevista.',
       howLabel: 'Como Eu Trabalho', howTitle: 'Três empresas, três exemplos',
@@ -739,7 +753,6 @@
       gupyLink: 'Ver no GitHub →',
       expLabel: 'Experiência', expTitle: 'Linha do tempo',
       apvsRole: 'Analista de Processos e Treinamentos · Belo Horizonte',
-      apvsDesc: 'Mapeamento de processos e proposta de melhorias em Contas a Receber e Cobrança, com autonomia para definir prioridades. Sento ao lado dos analistas para ver o processo na prática, desenho os BPMNs, escrevo os POPs e mantenho o painel do analista e o checklist de homologação dos jovens aprendizes. A coordenação me chamou para dois projetos paralelos: o controle de prazos dos projetos da área no Trello e a migração do atendimento automatizado de WhatsApp para uma nova plataforma, em que acompanho as reuniões e testo o fluxo novo usando o mapeamento atual como referência.',
       apvsDates: 'Out 2026 — Atual',
       saasCompany: 'Empresa de SaaS americana', teemDates: 'Dez 2024 — Jun 2026', saasDates: 'Jun 2025 — Jun 2026', pjusDates: 'Dez 2024 — Jan 2025', whoDates: 'Mai 2021 — Abr 2024', aecDates: 'Ago 2018 — Set 2020',
       teemRole: 'Especialista em Enriquecimento de Dados · Remoto (EUA)',
