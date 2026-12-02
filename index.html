@@ -459,8 +459,8 @@
         <span data-i18n="caseConcTag">CASO 04 · BETA PRIVADO · COM CLIENTE</span><span class="date">2026—</span>
       </p>
       <h3 data-i18n="caseConcTitle">Plataforma de Simulados para Concursos</h3>
-      <p class="body" data-i18n="caseConcBody">Plataforma para concurseiros: a pessoa escolhe o concurso, gera um simulado montado pelo peso de cada disciplina no edital, responde e recebe um relatório de acertos e erros por disciplina e assunto, com indicação de onde focar. As questões vêm de provas reais da banca, e cada uma é ligada ao item do edital que cobra. Editais e provas passam por um pipeline próprio, de PDF para Markdown e depois para JSON validado, antes de chegar ao banco. Next.js + Clerk + Supabase, publicado na Vercel.</p>
-      <p class="note" data-i18n="caseConcNote">Em beta privado com três testers. Posso mostrar a plataforma em uma entrevista.</p>
+      <p class="body" data-i18n="caseConcBody">Plataforma para concurseiros: a pessoa gera um simulado pelo peso de cada disciplina no edital, ou monta o próprio por matéria, banca e ano, juntando questões de concursos diferentes. Dá para pausar e continuar depois, e no fim sai um relatório de acertos e erros por disciplina e assunto, com indicação de onde focar. As questões vêm de provas reais da banca, cada uma ligada ao item do edital que cobra, e passam por um pipeline próprio, de PDF para Markdown e depois para JSON validado, antes de chegar ao banco. Next.js + Clerk + Supabase, publicado na Vercel.</p>
+      <p class="note" data-i18n="caseConcNote">Acesso restrito por enquanto. Posso mostrar a plataforma em uma entrevista.</p>
     </article>
 
     <article class="work-card">
@@ -552,6 +552,12 @@
       <h3>Projeto Célula</h3>
       <p class="body" data-i18n="celulaBody">App para células de igreja: biblioteca de pregações, quebra-gelos e jogos multiplayer em tempo real pelo celular. PWA e Android (Capacitor). React, Playroom Kit, Neon, Vercel. Em beta com líderes de célula.</p>
       <a href="https://github.com/carlosbrito92/projeto-celula" target="_blank" rel="noopener noreferrer" data-i18n="cnpjLink">Ver no GitHub →</a>
+    </div>
+    <div class="study-card">
+      <p class="study-tag" data-i18n="hy300Tag">DOCUMENTAÇÃO</p>
+      <h3>HY300</h3>
+      <p class="body" data-i18n="hy300Body">Engenharia reversa das configurações de um projetor Android (Magcubic HY300): como keystone, zoom e modo de projeção funcionam até o código nativo, um guia para tirar o bloatware de fábrica sem root e um protetor de tela próprio no lugar do original, que exibia anúncios. Documentação aberta, com nível de confiança em cada achado. ADB, jadx, Ghidra, three.js.</p>
+      <a href="https://github.com/carlosbrito92/hy300-projector-re" target="_blank" rel="noopener noreferrer" data-i18n="cnpjLink">Ver no GitHub →</a>
     </div>
   </div>
 </section>
@@ -660,8 +666,8 @@
       case3Body: "A real-time monitoring system built for an independent swing trader operating on Brazil's B3 stock exchange. Tracks live positions against target and stop-loss levels using real market data, and pushes instant alerts the moment a threshold is hit — replacing manual, market-hours babysitting with automated, reliable notifications. Web Push + Service Workers, external cron for reliability, Supabase for persistence.",
       case3Note: 'Position monitoring is live and in daily use. A planned second module (weekly market dashboard) is scoped and pending client input to move forward.',
       caseConcTag: 'CASE 04 · PRIVATE BETA · WITH A CLIENT', caseConcTitle: 'Practice Test Platform for Public Exams',
-      caseConcBody: 'A platform for people preparing for Brazilian public-service exams: you pick the exam, generate a practice test weighted by how much each subject counts in the official notice, answer it, and get a report of hits and misses by subject and topic, with where to focus next. Questions come from the exam board\'s past papers, and each one is linked to the item of the notice it tests. Notices and past papers go through my own pipeline, from PDF to Markdown to validated JSON, before they reach the database. Next.js + Clerk + Supabase, deployed on Vercel.',
-      caseConcNote: 'In private beta with three testers. Happy to walk through the platform in an interview.',
+      caseConcBody: 'A platform for people preparing for Brazilian public-service exams: you generate a practice test weighted by how much each subject counts in the official notice, or build your own by subject, exam board and year, pulling questions from different exams. You can pause and pick up later, and at the end you get a report of hits and misses by subject and topic, with where to focus next. Questions come from the exam board\'s past papers, each linked to the item of the notice it tests, and go through my own pipeline, from PDF to Markdown to validated JSON, before they reach the database. Next.js + Clerk + Supabase, deployed on Vercel.',
+      caseConcNote: 'Access is restricted for now. Happy to walk through the platform in an interview.',
       case4Tag: 'CASE 05 · APVS · IN PROGRESS', case4Title: 'Collections Process Mapping',
       case4Body: 'I started from the consolidated process materials of the company and followed the Accounts Receivable and Collections analysts closely, to understand how the process works in practice, not just how it is written down. The map shows where the flow gets stuck, which business rules sit behind each step, and where teams overlap. It is the base for the improvement proposals I take to decision meetings.',
       case5Tag: 'CASE 06 · APVS · IN PROGRESS', case5Title: 'BPMN Diagrams & SOPs',
@@ -685,6 +691,8 @@
       financeLiveLink: 'Live app →',
       financeCodeLink: 'View on GitHub →',
       celulaBody: 'App for church small groups: sermon library, icebreakers, and real-time multiplayer games played from the phone. PWA and Android (Capacitor). React, Playroom Kit, Neon, Vercel. In beta with cell leaders.',
+      hy300Tag: 'DOCUMENTATION',
+      hy300Body: "Reverse engineering of an Android projector's settings (Magcubic HY300): how keystone, zoom and projection mode work, down to the native code, a no-root guide to removing the factory bloatware, and my own screensaver in place of the stock one, which showed ads. Open documentation, with a confidence level on every finding. ADB, jadx, Ghidra, three.js.",
       pyLabel: 'Python Tools', pyTitle: 'Everyday scripts and bots',
       pySub: "Scripts and bots that solve one specific everyday problem — mine or someone close to me. Not products, but they are in use.",
       pyToolTag: 'TOOL',
@@ -720,8 +728,8 @@
       case3Body: 'Um sistema de monitoramento em tempo real construído para um trader independente que opera swing trade na B3. Acompanha posições ativas contra níveis de meta e stop-loss usando dados reais de mercado e envia alertas instantâneos no momento em que um limite é atingido — substituindo o acompanhamento manual durante o horário de pregão por notificações automatizadas e confiáveis. Web Push + Service Workers, cron externo para confiabilidade, Supabase para persistência.',
       case3Note: 'O monitoramento de posições está no ar e em uso diário. Um segundo módulo planejado (painel semanal de mercado) já está especificado e aguarda retorno do cliente para avançar.',
       caseConcTag: 'CASO 04 · BETA PRIVADO · COM CLIENTE', caseConcTitle: 'Plataforma de Simulados para Concursos',
-      caseConcBody: 'Plataforma para concurseiros: a pessoa escolhe o concurso, gera um simulado montado pelo peso de cada disciplina no edital, responde e recebe um relatório de acertos e erros por disciplina e assunto, com indicação de onde focar. As questões vêm de provas reais da banca, e cada uma é ligada ao item do edital que cobra. Editais e provas passam por um pipeline próprio, de PDF para Markdown e depois para JSON validado, antes de chegar ao banco. Next.js + Clerk + Supabase, publicado na Vercel.',
-      caseConcNote: 'Em beta privado com três testers. Posso mostrar a plataforma em uma entrevista.',
+      caseConcBody: 'Plataforma para concurseiros: a pessoa gera um simulado pelo peso de cada disciplina no edital, ou monta o próprio por matéria, banca e ano, juntando questões de concursos diferentes. Dá para pausar e continuar depois, e no fim sai um relatório de acertos e erros por disciplina e assunto, com indicação de onde focar. As questões vêm de provas reais da banca, cada uma ligada ao item do edital que cobra, e passam por um pipeline próprio, de PDF para Markdown e depois para JSON validado, antes de chegar ao banco. Next.js + Clerk + Supabase, publicado na Vercel.',
+      caseConcNote: 'Acesso restrito por enquanto. Posso mostrar a plataforma em uma entrevista.',
       case4Tag: 'CASO 05 · APVS · EM ANDAMENTO', case4Title: 'Mapeamento de Processos de Cobrança',
       case4Body: 'Parti dos materiais consolidados da empresa sobre os processos e acompanhei de perto o trabalho dos analistas de Contas a Receber e Cobrança, para entender como o processo funciona na prática, não só como está descrito. O mapeamento mostra onde o fluxo trava, quais regras de negócio sustentam cada etapa e onde as áreas se cruzam, e é a base das propostas de melhoria que levo para as reuniões de decisão.',
       case5Tag: 'CASO 06 · APVS · EM ANDAMENTO', case5Title: 'Diagramas BPMN e POPs',
@@ -745,6 +753,8 @@
       financeLiveLink: 'Acessar app →',
       financeCodeLink: 'Ver no GitHub →',
       celulaBody: 'App para células de igreja: biblioteca de pregações, quebra-gelos e jogos multiplayer em tempo real pelo celular. PWA e Android (Capacitor). React, Playroom Kit, Neon, Vercel. Em beta com líderes de célula.',
+      hy300Tag: 'DOCUMENTAÇÃO',
+      hy300Body: 'Engenharia reversa das configurações de um projetor Android (Magcubic HY300): como keystone, zoom e modo de projeção funcionam até o código nativo, um guia para tirar o bloatware de fábrica sem root e um protetor de tela próprio no lugar do original, que exibia anúncios. Documentação aberta, com nível de confiança em cada achado. ADB, jadx, Ghidra, three.js.',
       pyLabel: 'Ferramentas Python', pyTitle: 'Scripts e bots do dia a dia',
       pySub: 'Scripts e bots que resolvem um problema específico do dia a dia — meu ou de alguém próximo. Não chegam a ser produtos, mas estão em uso.',
       pyToolTag: 'FERRAMENTA',
