@@ -271,6 +271,11 @@
     margin: 0;
   }
   .work-card p.body { font-family: var(--mono); font-size: 0.88rem; line-height: 1.7; margin: 0; color: var(--ink); }
+  .other-work { margin-top: 28px; font-family: var(--mono); }
+  .other-work-label { font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 6px; }
+  .other-work ul { list-style: none; margin: 0; padding: 0; }
+  .other-work li { font-size: 0.84rem; line-height: 1.65; color: var(--ink); padding: 10px 0; border-top: 1px dashed var(--line); }
+  .other-work li strong { font-weight: 700; margin-right: 6px; }
   .work-card .note {
     font-family: var(--mono);
     font-size: 11px;
@@ -430,66 +435,48 @@
 
     <article class="work-card">
       <p class="work-tag-row">
-        <span data-i18n="case1Tag">CASO 01 · EM PRODUÇÃO · CLIENTE ATIVO</span><span class="date">2025—</span>
+        <span data-i18n="w1Tag">CASO 01 · APVS · EM ANDAMENTO</span><span class="date">2026—</span>
       </p>
-      <h3>PT Periodização</h3>
-      <p class="body" data-i18n="case1Body">Uma plataforma de periodização de treinos construída para um personal trainer em atuação — em produção com alunos reais hoje. Autenticação de alunos via identificadores de registro profissional, arquitetura multi-tenant e um fluxo desenhado a partir de como um treinador realmente planeja. React + Firebase, publicado na Vercel.</p>
+      <h3 data-i18n="w1Title">Processos de Contas a Receber</h3>
+      <p class="body" data-i18n="w1Body">Acompanhei os analistas de Cobrança, Reativação, Retenção e Ouvidoria e transformei o que vi em diagramas BPMN e POPs, publicados num site interno de conhecimento operacional. Quando uma regra muda, atualizo os fluxos com fonte e data. Classifiquei dois meses de pedidos de cancelamento por motivo, e o resultado passou a orientar o treinamento de argumentação. Na reorganização do material da supervisão, ocultei os dados dos clientes nas capturas de tela.</p>
+      <p class="note" data-i18n="apvsNote">Interno da empresa — sem link público. Posso explicar a abordagem em uma entrevista.</p>
     </article>
 
     <article class="work-card">
       <p class="work-tag-row">
-        <span data-i18n="case2Tag">CASO 02 · FERRAMENTA INTERNA · IMPLANTADA</span><span class="date">2025–2026</span>
+        <span data-i18n="w2Tag">CASO 02 · APVS · PROTÓTIPO NO AR</span><span class="date">2026—</span>
       </p>
-      <h3 data-i18n="case2Title">Ferramenta Interna de Investigação OSINT</h3>
-      <p class="body" data-i18n="case2Body">Enquanto trabalhava em investigação de compliance para uma empresa de SaaS americana, esbarrei em uma restrição operacional que transformou a montagem de dossiês em um gargalo manual — com impacto mensurável no volume de produção. Construí uma aplicação interna que automatizou a estruturação dos dossiês, com lógica de fallback e parsers feitos especificamente para registros públicos brasileiros. Next.js + Supabase + extração assistida por LLM.</p>
+      <h3 data-i18n="w2Title">Painel do Analista e Homologação</h3>
+      <p class="body" data-i18n="w2Body">Painel que quebra os fluxos em regras e monta as provas de homologação a partir delas, com cada pergunta ligada à regra que cobra. Roda online como protótipo, com login corporativo e backup diário. Mudança de regra entra com a evidência e só vale depois que um administrador vê o antes e o depois e aprova.</p>
+      <p class="note" data-i18n="apvsNote">Interno da empresa — sem link público. Posso explicar a abordagem em uma entrevista.</p>
+    </article>
+
+    <article class="work-card">
+      <p class="work-tag-row">
+        <span data-i18n="w3Tag">CASO 03 · FERRAMENTA INTERNA · IMPLANTADA</span><span class="date">2025–2026</span>
+      </p>
+      <h3 data-i18n="w3Title">Ferramenta Interna de Investigação OSINT</h3>
+      <p class="body" data-i18n="w3Body">Numa empresa de SaaS americana, a montagem de dossiês de investigação de compliance tinha virado um gargalo manual que limitava a produção. Construí uma aplicação interna que estrutura os dossiês automaticamente, com parsers para registros públicos brasileiros e lógica de fallback. Next.js + Supabase + extração assistida por LLM.</p>
       <p class="note" data-i18n="case2Note">Proprietário — sem link público. Posso apresentar a arquitetura em uma entrevista.</p>
     </article>
 
     <article class="work-card">
       <p class="work-tag-row">
-        <span data-i18n="case3Tag">CASO 03 · EM PRODUÇÃO · CLIENTE ATIVO</span><span class="date">2026—</span>
+        <span data-i18n="w4Tag">CASO 04 · BETA PRIVADO · COM CLIENTE</span><span class="date">2026—</span>
       </p>
-      <h3 data-i18n="case3Title">Radar de Sinais de Investimento</h3>
-      <p class="body" data-i18n="case3Body">Um sistema de monitoramento em tempo real construído para um trader independente que opera swing trade na B3. Acompanha posições ativas contra níveis de meta e stop-loss usando dados reais de mercado e envia alertas instantâneos no momento em que um limite é atingido — substituindo o acompanhamento manual durante o horário de pregão por notificações automatizadas e confiáveis. Web Push + Service Workers, cron externo para confiabilidade, Supabase para persistência.</p>
-      <p class="note" data-i18n="case3Note">O monitoramento de posições está no ar e em uso diário. Um segundo módulo planejado (painel semanal de mercado) já está especificado e aguarda retorno do cliente para avançar.</p>
-    </article>
-
-    <article class="work-card">
-      <p class="work-tag-row">
-        <span data-i18n="caseConcTag">CASO 04 · BETA PRIVADO · COM CLIENTE</span><span class="date">2026—</span>
-      </p>
-      <h3 data-i18n="caseConcTitle">Plataforma de Simulados para Concursos</h3>
-      <p class="body" data-i18n="caseConcBody">Plataforma para concurseiros: a pessoa gera um simulado pelo peso de cada disciplina no edital, ou monta o próprio por matéria, banca e ano, juntando questões de concursos diferentes. Dá para pausar e continuar depois, e no fim sai um relatório de acertos e erros por disciplina e assunto, com indicação de onde focar. As questões vêm de provas reais da banca, cada uma ligada ao item do edital que cobra, e passam por um pipeline próprio, de PDF para Markdown e depois para JSON validado, antes de chegar ao banco. Next.js + Clerk + Supabase, publicado na Vercel.</p>
+      <h3 data-i18n="w4Title">Plataforma de Simulados para Concursos</h3>
+      <p class="body" data-i18n="w4Body">Plataforma em que o concurseiro gera simulados pelo peso de cada disciplina no edital, ou por matéria, banca e ano, e recebe um relatório de onde focar. Cada questão vem de prova real, ligada ao item do edital que cobra, e passa por um pipeline próprio de PDF a JSON validado antes de chegar ao banco. Next.js + Clerk + Supabase.</p>
       <p class="note" data-i18n="caseConcNote">Acesso restrito por enquanto. Posso mostrar a plataforma em uma entrevista.</p>
     </article>
 
-    <article class="work-card">
-      <p class="work-tag-row">
-        <span data-i18n="case4Tag">CASO 05 · APVS · EM ANDAMENTO</span><span class="date">2026—</span>
-      </p>
-      <h3 data-i18n="case4Title">Mapeamento de Processos de Contas a Receber</h3>
-      <p class="body" data-i18n="case4Body">Acompanhei de perto os analistas de Cobrança, Reativação, Retenção e Ouvidoria para ver como o processo funciona na prática, não só como está descrito. O mapeamento mostra onde o fluxo trava, quais regras sustentam cada etapa e onde as áreas se cruzam. Também classifiquei dois meses de pedidos de cancelamento por motivo, e o resultado passou a orientar o foco do treinamento de argumentação da equipe. É com esse material que levo propostas e riscos para as reuniões de decisão.</p>
-      <p class="note" data-i18n="apvsNote">Interno da empresa — sem link público. Posso explicar a abordagem em uma entrevista.</p>
-    </article>
+  </div>
 
-    <article class="work-card">
-      <p class="work-tag-row">
-        <span data-i18n="case5Tag">CASO 06 · APVS · EM ANDAMENTO</span><span class="date">2026—</span>
-      </p>
-      <h3 data-i18n="case5Title">Diagramas BPMN e POPs</h3>
-      <p class="body" data-i18n="case5Body">Transformei o mapeamento em diagramas BPMN e, a partir deles, escrevi os POPs do setor, em HTML para abrir direto no navegador das máquinas da operação, sem portal nem instalação. Cada POP tem uma versão de consulta rápida e outra detalhada, que fica como registro do processo. Quando a diretoria muda uma regra, atualizo os fluxos afetados e a mudança sai com fonte e data. Ao reorganizar o material da supervisão, refiz as capturas de tela com os dados dos clientes ocultos. Tudo fica num site interno de conhecimento operacional.</p>
-      <p class="note" data-i18n="apvsNote">Interno da empresa — sem link público. Posso explicar a abordagem em uma entrevista.</p>
-    </article>
-
-    <article class="work-card">
-      <p class="work-tag-row">
-        <span data-i18n="case6Tag">CASO 07 · APVS · PROTÓTIPO NO AR</span><span class="date">2026—</span>
-      </p>
-      <h3 data-i18n="case6Title">Painel do Analista e Homologação</h3>
-      <p class="body" data-i18n="case6Body">Construí o painel do analista, que quebra os fluxos em regras e conhecimentos e monta as provas de homologação a partir deles, com cada pergunta ligada à regra que cobra. Ele saiu do meu computador e hoje roda online como protótipo, com login corporativo, banco de dados e backup diário. Mudança de regra entra como proposta com a evidência (reunião, alinhamento ou data) e só passa a valer depois que um administrador vê o antes e o depois e aprova. O acesso é separado por papel, e o mesmo painel vai acompanhar a evolução da equipe depois dos treinamentos.</p>
-      <p class="note" data-i18n="apvsNote">Interno da empresa — sem link público. Posso explicar a abordagem em uma entrevista.</p>
-    </article>
-
+  <div class="other-work" data-fade>
+    <p class="other-work-label" data-i18n="otherLabel">Outros trabalhos para clientes</p>
+    <ul>
+      <li><strong data-i18n="o1Title">PT Periodização</strong> <span data-i18n="o1Body">Plataforma de periodização de treinos para um personal trainer, multi-tenant e em produção com alunos reais. React + Firebase.</span></li>
+      <li><strong data-i18n="o2Title">Radar de Sinais de Investimento</strong> <span data-i18n="o2Body">Alertas em tempo real de meta e stop-loss para um trader da B3, em uso diário. Web Push + Supabase.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -679,6 +666,23 @@
       case6Tag: 'CASE 07 · APVS · LIVE PROTOTYPE', case6Title: 'Analyst Hub & Sign-off',
       case6Body: 'I built the analyst hub, which breaks the process flows into rules and knowledge items and builds the sign-off tests from them, with every question tied to the rule it checks. It moved off my laptop and now runs online as a prototype, with corporate sign-in, its own database and daily backups. A rule change comes in as a proposal with its evidence (a meeting, an alignment, a date) and only takes effect once an admin reviews the before and after and approves it. Access is split by role, and the same hub will track how the team does after training.',
       apvsNote: 'Internal to the company — no public link. Happy to explain the approach in an interview.',
+      w1Tag: 'CASE 01 · APVS · IN PROGRESS',
+      w1Title: 'Accounts Receivable Processes',
+      w1Body: 'I sat with the Collections, Reactivation, Retention and Ombudsman analysts and turned what I saw into BPMN diagrams and SOPs, published on an internal operations knowledge site. When a rule changes, I update the flows with source and date. I sorted two months of cancellation requests by reason, and the result now guides the retention training. When I reorganized the supervisors\' material, I hid customer data in every screenshot.',
+      w2Tag: 'CASE 02 · APVS · LIVE PROTOTYPE',
+      w2Title: 'Analyst Hub & Sign-off',
+      w2Body: 'A hub that breaks the process flows into rules and builds the sign-off tests from them, with every question tied to the rule it checks. It runs online as a prototype, with corporate sign-in and daily backups. A rule change comes in with its evidence and only takes effect once an admin reviews the before and after and approves it.',
+      w3Tag: 'CASE 03 · INTERNAL TOOL · DEPLOYED',
+      w3Title: 'Internal OSINT Investigation Tool',
+      w3Body: 'At an American SaaS company, building compliance investigation dossiers had turned into a manual bottleneck that capped output. I built an internal application that structures the dossiers automatically, with parsers for Brazilian public registries and fallback logic. Next.js + Supabase + LLM-assisted extraction.',
+      w4Tag: 'CASE 04 · PRIVATE BETA · WITH A CLIENT',
+      w4Title: 'Practice Test Platform for Public Exams',
+      w4Body: 'A platform where people preparing for Brazilian public exams build practice tests weighted by the official notice, or by subject, exam board and year, and get a report on where to focus. Every question comes from a real past paper, linked to the notice item it tests, and goes through my own PDF-to-validated-JSON pipeline before it reaches the database. Next.js + Clerk + Supabase.',
+      otherLabel: 'Other client work',
+      o1Title: 'PT Periodização',
+      o1Body: 'Training periodization platform for a personal trainer, multi-tenant and in production with real students. React + Firebase.',
+      o2Title: 'Investment Signal Radar',
+      o2Body: 'Real-time target and stop-loss alerts for a swing trader on Brazil\'s B3, in daily use. Web Push + Supabase.',
       howLabel: 'How I Work', howTitle: 'Four companies, four examples',
       howSub: 'In each one, I started by finding where the work was getting stuck.',
       stat1Num: '+15% efficiency', stat1Body: 'At a fraud prevention firm, redesigned documental analysis workflows and trained the team on them.',
@@ -742,6 +746,23 @@
       case6Tag: 'CASO 07 · APVS · PROTÓTIPO NO AR', case6Title: 'Painel do Analista e Homologação',
       case6Body: 'Construí o painel do analista, que quebra os fluxos em regras e conhecimentos e monta as provas de homologação a partir deles, com cada pergunta ligada à regra que cobra. Ele saiu do meu computador e hoje roda online como protótipo, com login corporativo, banco de dados e backup diário. Mudança de regra entra como proposta com a evidência (reunião, alinhamento ou data) e só passa a valer depois que um administrador vê o antes e o depois e aprova. O acesso é separado por papel, e o mesmo painel vai acompanhar a evolução da equipe depois dos treinamentos.',
       apvsNote: 'Interno da empresa — sem link público. Posso explicar a abordagem em uma entrevista.',
+      w1Tag: 'CASO 01 · APVS · EM ANDAMENTO',
+      w1Title: 'Processos de Contas a Receber',
+      w1Body: 'Acompanhei os analistas de Cobrança, Reativação, Retenção e Ouvidoria e transformei o que vi em diagramas BPMN e POPs, publicados num site interno de conhecimento operacional. Quando uma regra muda, atualizo os fluxos com fonte e data. Classifiquei dois meses de pedidos de cancelamento por motivo, e o resultado passou a orientar o treinamento de argumentação. Na reorganização do material da supervisão, ocultei os dados dos clientes nas capturas de tela.',
+      w2Tag: 'CASO 02 · APVS · PROTÓTIPO NO AR',
+      w2Title: 'Painel do Analista e Homologação',
+      w2Body: 'Painel que quebra os fluxos em regras e monta as provas de homologação a partir delas, com cada pergunta ligada à regra que cobra. Roda online como protótipo, com login corporativo e backup diário. Mudança de regra entra com a evidência e só vale depois que um administrador vê o antes e o depois e aprova.',
+      w3Tag: 'CASO 03 · FERRAMENTA INTERNA · IMPLANTADA',
+      w3Title: 'Ferramenta Interna de Investigação OSINT',
+      w3Body: 'Numa empresa de SaaS americana, a montagem de dossiês de investigação de compliance tinha virado um gargalo manual que limitava a produção. Construí uma aplicação interna que estrutura os dossiês automaticamente, com parsers para registros públicos brasileiros e lógica de fallback. Next.js + Supabase + extração assistida por LLM.',
+      w4Tag: 'CASO 04 · BETA PRIVADO · COM CLIENTE',
+      w4Title: 'Plataforma de Simulados para Concursos',
+      w4Body: 'Plataforma em que o concurseiro gera simulados pelo peso de cada disciplina no edital, ou por matéria, banca e ano, e recebe um relatório de onde focar. Cada questão vem de prova real, ligada ao item do edital que cobra, e passa por um pipeline próprio de PDF a JSON validado antes de chegar ao banco. Next.js + Clerk + Supabase.',
+      otherLabel: 'Outros trabalhos para clientes',
+      o1Title: 'PT Periodização',
+      o1Body: 'Plataforma de periodização de treinos para um personal trainer, multi-tenant e em produção com alunos reais. React + Firebase.',
+      o2Title: 'Radar de Sinais de Investimento',
+      o2Body: 'Alertas em tempo real de meta e stop-loss para um trader da B3, em uso diário. Web Push + Supabase.',
       howLabel: 'Como Eu Trabalho', howTitle: 'Quatro empresas, quatro exemplos',
       howSub: 'Em cada uma, comecei achando onde o trabalho emperrava.',
       stat1Num: '+15% de eficiência', stat1Body: 'Em uma empresa de prevenção a fraudes, redesenhei fluxos de análise documental e treinei a equipe.',
