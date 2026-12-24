@@ -379,6 +379,102 @@
     color: var(--ink-soft);
   }
 
+  /* ---------- v3: elementos ASCII com motion em degraus ---------- */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* Hero assimétrico: texto + fluxo ASCII */
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: end; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 40px; } }
+  .flow { margin: 0; justify-self: start; }
+  @media (min-width: 900px) { .flow { justify-self: end; margin-bottom: 4px; } }
+  .flow pre {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0;
+    color: var(--ink-soft);
+    white-space: pre;
+  }
+  .flow pre b { font-weight: 600; color: var(--accent); }
+  .flow pre em { font-style: normal; color: var(--ink); background: var(--bg-raised); }
+  .flow pre .warn { color: #AA0003; font-weight: 600; }
+  html[data-theme="dark"] .flow pre .warn { color: #FF7B72; }
+  .flow-replay {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  .flow-replay:hover, .flow-replay:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .flow-replay[disabled] { opacity: 0.5; cursor: default; }
+
+  /* Navegação: cursor que salta para a seção atual (Onde estou?) */
+  .nav-links { position: relative; }
+  .nav-links a.is-active { color: var(--ink); }
+  .nav-cursor {
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    opacity: 0;
+    transition: transform 0.24s steps(4, end), width 0.24s steps(4, end), opacity 0.12s steps(2, end);
+    pointer-events: none;
+  }
+
+  /* Linha do tempo como trilho de caracteres */
+  .exp-list { position: relative; }
+  .exp-list::before {
+    content: "";
+    position: absolute;
+    left: 5px; top: 22px; bottom: 22px;
+    border-left: 1px dashed var(--line-strong);
+    opacity: 0.45;
+  }
+  .exp-list .exp-row { padding-left: 30px; position: relative; }
+  .exp-list .exp-row::before {
+    content: "○";
+    position: absolute;
+    left: 0; top: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    background: var(--bg);
+  }
+  .exp-list .exp-row.is-current::before { content: "●"; color: var(--accent); }
+
+  /* Copiar e-mail */
+  .contact-line { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .copy-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 3px 8px;
+    cursor: pointer;
+  }
+  .copy-btn:hover, .copy-btn:focus-visible { border-color: var(--ink); color: var(--ink); }
+  .copy-btn.is-done { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* Troca de tema em varredura por colunas */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  html.theme-wipe::view-transition-new(root) { animation: col-wipe 0.42s steps(12, end); }
+  @keyframes col-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-cursor { transition: none; }
+    html.theme-wipe::view-transition-new(root) { animation: none; }
+  }
+
   html[lang="en"] [data-lang="pt"],
   html:not([lang="en"]) [data-lang="en"] { display: none; }
 
@@ -417,12 +513,20 @@
   <p class="ascii-rule" aria-hidden="true">/////////////////////////////////////////////////////////////////////////////////</p>
   <div style="height:28px;"></div>
   <h1>Carlos Alberto Brito</h1>
-  <p class="role" data-i18n="role">Desenvolvedor de Soluções em Processos, Compliance e Qualidade</p>
-  <p class="hero-line" data-i18n="heroLine">Trabalho com processos, compliance e qualidade. Quando o fluxo trava, eu mesmo escrevo a ferramenta que resolve.</p>
-  <p class="location" data-i18n="location">Belo Horizonte, Brasil · Trabalho remoto com empresas dos EUA desde 2024 · PT/EN</p>
-  <div class="hero-btns">
-    <a href="#contact" class="btn-primary" data-i18n="btnContact">Contato</a>
-    <a href="https://www.linkedin.com/in/carlos-alberto-brito1992/" class="btn-secondary" data-i18n="btnLinkedin">LinkedIn</a>
+  <div class="hero-grid">
+    <div>
+      <p class="role"><span class="sr-only" data-i18n="role">Desenvolvedor de Soluções em Processos, Compliance e Qualidade</span><span aria-hidden="true" data-i18n="role" data-decode>Desenvolvedor de Soluções em Processos, Compliance e Qualidade</span></p>
+      <p class="hero-line" data-i18n="heroLine">Trabalho com processos, compliance e qualidade. Quando o fluxo trava, eu mesmo escrevo a ferramenta que resolve.</p>
+      <p class="location" data-i18n="location">Belo Horizonte, Brasil · Trabalho remoto com empresas dos EUA desde 2024 · PT/EN</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary" data-i18n="btnContact">Contato</a>
+        <a href="https://www.linkedin.com/in/carlos-alberto-brito1992/" class="btn-secondary" data-i18n="btnLinkedin">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="flow" role="img" aria-label="Diagrama de um fluxo que trava na análise; um script entra e o fluxo segue até a entrega." data-i18n-label="flowLabel">
+      <pre id="flowArt" aria-hidden="true"></pre>
+      <button type="button" class="flow-replay" id="flowReplay" data-i18n="flowReplay">↻ rodar de novo</button>
+    </figure>
   </div>
 </section>
 
@@ -574,8 +678,8 @@
   <p class="eyebrow"><span class="section-index">05 /</span> <span data-i18n="expLabel">Experiência</span></p>
   <h2 data-i18n="expTitle">Linha do tempo</h2>
 
-  <div>
-    <div class="exp-row">
+  <div class="exp-list">
+    <div class="exp-row is-current">
       <div>
         <p class="company">APVS</p>
         <p class="role-line" data-i18n="apvsRole">Analista de Processos e Treinamentos · Belo Horizonte</p>
@@ -626,7 +730,7 @@
   <h2 data-i18n="contactTitle">Aberto a vagas remotas</h2>
   <p class="contact-body" data-i18n="contactBody">Aberto a vagas remotas em processos e treinamento, operações de compliance, trust &amp; safety e operações de negócio.</p>
   <div class="contact-links">
-    <a href="mailto:carlosalberts18@gmail.com">carlosalberts18@gmail.com</a>
+    <span class="contact-line"><a href="mailto:carlosalberts18@gmail.com">carlosalberts18@gmail.com</a><button type="button" class="copy-btn" id="copyEmail" data-email="carlosalberts18@gmail.com" data-i18n="copyLabel">[ copiar ]</button><span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span></span>
     <a href="https://www.linkedin.com/in/carlos-alberto-brito1992/">linkedin.com/in/carlos-alberto-brito1992</a>
   </div>
 </section>
@@ -642,6 +746,9 @@
   var translations = {
     en: {
       toggleLabel: 'PT-BR',
+      flowLabel: 'Diagram of a workflow that gets stuck at review; a script steps in and the flow goes on to delivery.',
+      flowReplay: '↻ run again',
+      copyLabel: '[ copy ]', copiedLabel: '[ copied ]', copiedStatus: 'Email copied',
       navWork: 'Work', navProjects: 'Projects', navExperience: 'Experience', navContact: 'Contact',
       role: 'Solutions Developer in Processes, Compliance & Quality',
       heroLine: 'I work with processes, compliance and quality. When a workflow gets stuck, I write the tool that fixes it myself.',
@@ -722,6 +829,9 @@
     },
     pt: {
       toggleLabel: 'EN',
+      flowLabel: 'Diagrama de um fluxo que trava na análise; um script entra e o fluxo segue até a entrega.',
+      flowReplay: '↻ rodar de novo',
+      copyLabel: '[ copiar ]', copiedLabel: '[ copiado ]', copiedStatus: 'E-mail copiado',
       navWork: 'Projetos', navProjects: 'Estudos', navExperience: 'Experiência', navContact: 'Contato',
       role: 'Desenvolvedor de Soluções em Processos, Compliance e Qualidade',
       heroLine: 'Trabalho com processos, compliance e qualidade. Quando o fluxo trava, eu mesmo escrevo a ferramenta que resolve.',
@@ -820,6 +930,11 @@
       var key = el.getAttribute('data-i18n');
       if (t[key] !== undefined) el.textContent = t[key];
     });
+    document.querySelectorAll('[data-i18n-label]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-label');
+      if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+    });
+    if (window.__cbOnLang) window.__cbOnLang(lang);
     htmlEl.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
   }
@@ -857,7 +972,14 @@
 
   document.getElementById('themeToggle').addEventListener('click', function () {
     currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    applyTheme(currentTheme);
+    var noMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !noMotion) {
+      htmlEl.classList.add('theme-wipe');
+      var vt = document.startViewTransition(function () { applyTheme(currentTheme); });
+      vt.finished.then(function () { htmlEl.classList.remove('theme-wipe'); }, function () { htmlEl.classList.remove('theme-wipe'); });
+    } else {
+      applyTheme(currentTheme);
+    }
   });
 
   // Scroll progress + position marker
@@ -921,6 +1043,193 @@
       });
     }, { threshold: 0.15 });
     staggerGrids.forEach(function (grid) { sio.observe(grid); });
+  }
+
+  // ---------- v3: efeitos em degraus ----------
+  var GLYPHS = '░▒▓<>/\\|+=*#01';
+
+  function decode(el, dur) {
+    var finalText = el.textContent;
+    if (reduced) return;
+    var start = performance.now(), last = 0, tick = 40;
+    el.__decodeRun = (el.__decodeRun || 0) + 1;
+    var run = el.__decodeRun;
+    requestAnimationFrame(function frame(now) {
+      if (run !== el.__decodeRun) return;
+      var p = Math.min((now - start) / dur, 1);
+      if (now - last >= tick || p === 1) {
+        last = now;
+        var locked = Math.floor(p * finalText.length);
+        var out = '';
+        for (var i = 0; i < finalText.length; i++) {
+          var c = finalText.charAt(i);
+          out += (i < locked || c === ' ') ? c : GLYPHS.charAt((Math.random() * GLYPHS.length) | 0);
+        }
+        el.textContent = out;
+      }
+      if (p < 1) requestAnimationFrame(frame); else el.textContent = finalText;
+    });
+  }
+  var decodeEl = document.querySelector('[data-decode]');
+  if (decodeEl) decode(decodeEl, 600);
+
+  // Fluxo ASCII do hero: o pedido trava na análise, um script entra e o fluxo segue
+  var FLOW_TXT = {
+    pt: { a: 'pedido', b: 'análise', c: 'entrega', stuck: '[!] trava', ok: '[ok] segue', tool: 'script', done: 'ok' },
+    en: { a: 'request', b: 'review', c: 'delivery', stuck: '[!] stuck', ok: '[ok] moving', tool: 'script', done: 'ok' }
+  };
+  var flowArt = document.getElementById('flowArt');
+  var flowBtn = document.getElementById('flowReplay');
+  var flowLang = currentLang;
+  var flowTimer = null;
+
+  function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function pad(x, n) { while (x.length < n) x += ' '; return x; }
+
+  // state: tok = 0 nenhum | 1 após pedido | 2 travado | 3 após análise | 4 entregue
+  function renderFlow(st) {
+    var T = FLOW_TXT[flowLang] || FLOW_TXT.pt;
+    var tokA = st.tok === 1 ? '<b>●</b>' : '│';
+    var tokB = (st.tok === 2 || st.tok === 3) ? (st.blink ? ' ' : '<b>●</b>') : '│';
+    var note = '';
+    if (st.tok === 2) note = '  <span class="warn">' + esc(T.stuck) + '</span>';
+    if (st.tok === 3 || st.tok === 4) note = '  <b>' + esc(T.ok) + '</b>';
+    var t1 = st.tool >= 1 ? '  ┌────────┐' : '';
+    var t2 = st.tool >= 2 ? '◄─┤ <em>' + pad(T.tool, 6) + '</em> │' : '';
+    var t3 = st.tool >= 3 ? '  └────────┘' : '';
+    var lastBox = st.tok === 4 ? pad(T.c, 9) + '<b>' + T.done + '</b> ' : pad(T.c, 12);
+    var lines = [
+      '┌──────────────┐',
+      '│ ' + esc(pad(T.a, 12)) + ' │',
+      '└──────┬───────┘',
+      '       ' + tokA,
+      '┌──────▼───────┐' + t1,
+      '│ ' + esc(pad(T.b, 12)) + ' │' + t2,
+      '└──────┬───────┘' + t3,
+      '       ' + tokB + note,
+      '┌──────▼───────┐',
+      '│ ' + lastBox + ' │',
+      '└──────────────┘'
+    ];
+    flowArt.innerHTML = lines.join('\n');
+  }
+
+  var FLOW_STEPS = [
+    { tok: 0, tool: 0, ms: 420 },
+    { tok: 1, tool: 0, ms: 380 },
+    { tok: 2, tool: 0, ms: 380 },
+    { tok: 2, tool: 0, blink: true, ms: 380 },
+    { tok: 2, tool: 0, ms: 380 },
+    { tok: 2, tool: 0, blink: true, ms: 380 },
+    { tok: 2, tool: 1, ms: 120 },
+    { tok: 2, tool: 2, ms: 120 },
+    { tok: 2, tool: 3, ms: 520 },
+    { tok: 3, tool: 3, ms: 420 },
+    { tok: 4, tool: 3, ms: 0 }
+  ];
+  var FLOW_FINAL = FLOW_STEPS[FLOW_STEPS.length - 1];
+  var flowState = FLOW_FINAL;
+
+  function playFlow() {
+    clearTimeout(flowTimer);
+    if (reduced) { flowState = FLOW_FINAL; renderFlow(flowState); return; }
+    flowBtn.disabled = true;
+    var i = 0;
+    (function next() {
+      flowState = FLOW_STEPS[i];
+      renderFlow(flowState);
+      if (i < FLOW_STEPS.length - 1) { flowTimer = setTimeout(next, FLOW_STEPS[i].ms); i++; }
+      else { flowBtn.disabled = false; }
+    })();
+  }
+  if (flowArt) {
+    renderFlow({ tok: 0, tool: 0 });
+    playFlow();
+    flowBtn.addEventListener('click', playFlow);
+  }
+
+  window.__cbOnLang = function (lang) {
+    flowLang = lang;
+    if (flowArt) renderFlow(flowState);
+    if (decodeEl) decode(decodeEl, 450);
+  };
+
+  // Números da seção "Como eu trabalho" trocam em degraus ao aparecer
+  function stepCount(el) {
+    var full = el.textContent;
+    var m = full.match(/\d+/);
+    if (!m || reduced) return;
+    var target = parseInt(m[0], 10), steps = 10, k = 0;
+    var id = setInterval(function () {
+      k++;
+      var v = Math.round(target * k / steps);
+      el.textContent = full.slice(0, m.index) + v + full.slice(m.index + m[0].length);
+      if (k >= steps) { clearInterval(id); el.textContent = full; }
+    }, 55);
+  }
+  if (!reduced && 'IntersectionObserver' in window) {
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { stepCount(e.target); nio.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.stat-num').forEach(function (el) { nio.observe(el); });
+  }
+
+  // Cursor da navegação salta para a seção atual
+  var navWrap = document.querySelector('.nav-links');
+  if (navWrap) {
+    var cursor = document.createElement('span');
+    cursor.className = 'nav-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    navWrap.appendChild(cursor);
+    var navMap = Array.prototype.slice.call(navWrap.querySelectorAll('a[href^="#"]')).map(function (a) {
+      return { a: a, sec: document.querySelector(a.getAttribute('href')) };
+    }).filter(function (x) { return x.sec; });
+    var activeA = null;
+    function updateNav() {
+      var cur = null;
+      navMap.forEach(function (x) {
+        if (x.sec.getBoundingClientRect().top < window.innerHeight * 0.4) cur = x.a;
+      });
+      if (cur === activeA) return;
+      if (activeA) { activeA.classList.remove('is-active'); activeA.removeAttribute('aria-current'); }
+      activeA = cur;
+      if (!cur) { cursor.style.opacity = '0'; return; }
+      cur.classList.add('is-active');
+      cur.setAttribute('aria-current', 'true');
+      cursor.style.width = cur.offsetWidth + 'px';
+      cursor.style.transform = 'translateX(' + cur.offsetLeft + 'px)';
+      cursor.style.opacity = '1';
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', function () { activeA = null; updateNav(); });
+    updateNav();
+  }
+
+  // Copiar e-mail
+  var copyBtn = document.getElementById('copyEmail');
+  var copyStatus = document.getElementById('copyStatus');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var t = translations[currentLang];
+      var mail = copyBtn.getAttribute('data-email');
+      var done = function () {
+        copyBtn.textContent = t.copiedLabel;
+        copyBtn.classList.add('is-done');
+        copyStatus.textContent = t.copiedStatus;
+        setTimeout(function () {
+          copyBtn.classList.remove('is-done');
+          copyBtn.textContent = translations[currentLang].copyLabel;
+          copyStatus.textContent = '';
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(done, function () { window.location.href = 'mailto:' + mail; });
+      } else {
+        window.location.href = 'mailto:' + mail;
+      }
+    });
   }
 })();
 </script>
